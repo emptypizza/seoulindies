@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img">
+  <title>말만, 하네스, 기록</title>
+  <desc>같은 과제를 말만으로 시키고, 기준을 파일로 둔 뒤 다시 시킨다. 공부의 결과는 시킨 것, 확인한 것, 버린 것의 기록이다.</desc>
+  <rect width="1200" height="720" rx="28" fill="#071018"/>
+  <text x="64" y="72" fill="#8ee7ef" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" font-size="20" letter-spacing="2">HOW TO STUDY</text>
+  <text x="64" y="124" fill="#f4f1ea" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" font-size="36" font-weight="700">같은 과제를 두 번 시킨다</text>
+  <g font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif">
+    <rect x="48" y="180" width="330" height="400" rx="22" fill="#102033" stroke="#8aa0b5" stroke-width="2"/>
+    <text x="76" y="236" fill="#8aa0b5" font-size="18">01</text>
+    <text x="76" y="292" fill="#f4f1ea" font-size="40" font-weight="700">말만</text>
+    <text x="76" y="360" fill="#c9d4df" font-size="22">끝날 조건이 없다</text>
+    <text x="76" y="404" fill="#c9d4df" font-size="22">확인 명령도 없다</text>
+    <text x="76" y="500" fill="#8aa0b5" font-size="18">화면이 나와도</text>
+    <text x="76" y="530" fill="#8aa0b5" font-size="18">통과인지는 모른다</text>
+    <rect x="434" y="180" width="330" height="400" rx="22" fill="#102033" stroke="#36e7f0" stroke-width="2"/>
+    <text x="462" y="236" fill="#36e7f0" font-size="18">02</text>
+    <text x="462" y="292" fill="#f4f1ea" font-size="40" font-weight="700">하네스</text>
+    <text x="462" y="360" fill="#c9d4df" font-size="22">끝날 조건</text>
+    <text x="462" y="404" fill="#c9d4df" font-size="22">금지와 확인 명령</text>
+    <text x="462" y="500" fill="#8ee7ef" font-size="18">파일로 둔 뒤</text>
+    <text x="462" y="530" fill="#8ee7ef" font-size="18">같은 과제를 다시</text>
+    <rect x="820" y="180" width="332" height="400" rx="22" fill="#102033" stroke="#fee75c" stroke-width="2"/>
+    <text x="848" y="236" fill="#fee75c" font-size="18">03</text>
+    <text x="848" y="292" fill="#f4f1ea" font-size="40" font-weight="700">기록</text>
+    <text x="848" y="360" fill="#c9d4df" font-size="22">시킨 문장</text>
+    <text x="848" y="404" fill="#c9d4df" font-size="22">실행으로 확인한 것</text>
+    <text x="848" y="500" fill="#fee75c" font-size="18">버린 설계와</text>
+    <text x="848" y="530" fill="#fee75c" font-size="18">아직 모르는 것</text>
+  </g>
+  <path d="M378 380 H434" stroke="#8ee7ef" stroke-width="3" marker-end="url(#arrow-study)"/>
+  <path d="M764 380 H820" stroke="#fee75c" stroke-width="3" marker-end="url(#arrow-study-2)"/>
+  <defs>
+    <marker id="arrow-study" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#8ee7ef"/>
+    </marker>
+    <marker id="arrow-study-2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#fee75c"/>
+    </marker>
+  </defs>
+  <text x="64" y="660" fill="#8aa0b5" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" font-size="20">공부의 결과는 화면이 아니라, 두 조건의 차이다.</text>
+</svg>
