@@ -20,10 +20,16 @@ description: 서울 강남역에서 모이는 인디게임 바이브코딩 스�
 
       <div class="hero-actions">
         <a class="button button--primary" href="{{ site.join_url }}" target="_blank" rel="noopener noreferrer">
-          Discord 참여하기 <span aria-hidden="true">↗</span>
+          Discord 가입하기 <span aria-hidden="true">↗</span>
         </a>
         <a class="button button--kakao" href="{{ site.kakao_url }}" target="_blank" rel="noopener noreferrer">카카오톡 오픈채팅 <span aria-hidden="true">↗</span></a>
         <a class="button button--ghost" href="#ai-lab">스터디 방식 보기 <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <div class="hero-join">
+        <p><strong>처음 참여하시나요?</strong> 가입 후 Discord <strong>공지 채널</strong>에서 다음 일정을 확인하세요.</p>
+        <a href="{{ site.baseurl }}{% post_url 2026-07-22-member-recruit %}">첫 참여 안내 →</a>
+        <a href="{{ site.discord_member_url }}" target="_blank" rel="noopener noreferrer">기존 회원 서버 열기 ↗</a>
       </div>
 
       <dl class="hero-facts" aria-label="스터디 정보">
@@ -157,9 +163,9 @@ description: 서울 강남역에서 모이는 인디게임 바이브코딩 스�
     </div>
 
     <div class="meetup-note">
-      <p><strong>처음이라면?</strong> 진행 중인 게임이 없어도 괜찮습니다. 작은 실험과 에이전트 IDE만 가져오세요. 회차 일정은 아래에서 확인합니다.</p>
+      <p><strong>처음이라면?</strong> 진행 중인 게임이 없어도 괜찮습니다. 작은 실험과 에이전트 IDE만 가져오세요. 일정은 Discord 공지와 카카오톡에서 안내합니다.</p>
       <div class="meetup-note__links">
-        <a href="{{ site.join_url }}" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+        <a href="{{ site.join_url }}" target="_blank" rel="noopener noreferrer">Discord 가입하기 ↗</a>
         <a class="kakao-link" href="{{ site.kakao_url }}" target="_blank" rel="noopener noreferrer">카카오톡 오픈채팅 ↗</a>
       </div>
     </div>
@@ -288,7 +294,7 @@ description: 서울 강남역에서 모이는 인디게임 바이브코딩 스�
     <p>정해진 요일과 시각은 없습니다.<br>강남역 회차는 Discord와 카카오톡에서 안내합니다.</p>
     <div class="final-cta__actions">
       <a class="button button--primary button--large" href="{{ site.join_url }}" target="_blank" rel="noopener noreferrer">
-        Discord 참여하기 <span aria-hidden="true">↗</span>
+        Discord 가입하기 <span aria-hidden="true">↗</span>
       </a>
       <a class="button button--kakao button--large" href="{{ site.kakao_url }}" target="_blank" rel="noopener noreferrer">
         카카오톡 오픈채팅 <span aria-hidden="true">↗</span>

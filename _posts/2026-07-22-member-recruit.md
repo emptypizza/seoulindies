@@ -22,7 +22,7 @@ image: "/images/seoul-indies-hero.jpg"
 | 장소 | 서울 강남역 · 상세 장소는 신청자에게 회차별로 안내 |
 | 일정 | 정해진 요일·시각 없음. 회차 공지는 Discord · 카카오톡 |
 | 대상 | 에이전트로 게임을 실험하는 사람 · 워크플로를 바꾸는 제작자 · 기획/아트 · 프로토타입부터 시작하는 사람 |
-| 참여 | [Discord](https://discord.com/channels/1254322371511324692) · [카카오톡 오픈채팅](https://open.kakao.com/o/pIxN9iFi) |
+| 참여 | [Discord 가입하기]({{ site.join_url }}) · [카카오톡 오픈채팅]({{ site.kakao_url }}) |
 
 ---
 
@@ -68,7 +68,12 @@ image: "/images/seoul-indies-hero.jpg"
 
 ## 참여 방법
 
-- 회차별 장소와 참가 안내: [Discord](https://discord.com/channels/1254322371511324692) · [카카오톡 오픈채팅](https://open.kakao.com/o/pIxN9iFi)
+1. [Discord 가입하기]({{ site.join_url }})를 눌러 **서울바이브코딩스터디(인디게임)** 서버에 들어오세요. 이미 가입했다면 [기존 회원 서버 열기]({{ site.discord_member_url }})를 이용하세요.
+2. **📢공지** 채널에서 다음 모임의 일정과 참여 방법을 확인하세요.
+3. 노트북과 함께 이번 모임에서 만들어 볼 게임의 한 장면을 생각해 오세요.
+
+Discord를 사용하지 않는 분은 [카카오톡 오픈채팅]({{ site.kakao_url }})에서도 문의할 수 있습니다.
+
 - 문의: [plusalpha.top@gmail.com](mailto:plusalpha.top@gmail.com)
 
 완성된 게임보다 **플레이되는 다음 실험**을 기다립니다.

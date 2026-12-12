@@ -4,7 +4,8 @@
 목표 한 줄에서 시작해 에이전트와 만들고, 플레이되는 빌드로 확인합니다.
 
 - 공개 사이트: <https://emptypizza.github.io/seoulindies/>
-- Discord: <https://discord.com/channels/1254322371511324692>
+- [처음 참여하는 분 안내](https://emptypizza.github.io/seoulindies/2026/07/22/member-recruit.html)
+- [Discord 가입하기](https://discord.gg/AWsAzjJnT5) · [기존 회원 서버 열기](https://discord.com/channels/1254322371511324692)
 - 카카오톡 오픈채팅: <https://open.kakao.com/o/pIxN9iFi>
 - 문의: <plusalpha.top@gmail.com>
 

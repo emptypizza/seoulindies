@@ -187,10 +187,36 @@
   background: rgba(247, 244, 235, 0.08);
 }
 
+.hero-join {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  gap: 4px 20px;
+  color: #d6d3e4;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.hero-join p {
+  width: 100%;
+  text-wrap: pretty;
+}
+
+.hero-join a {
+  padding-block: 5px;
+  color: var(--cyan-soft);
+  font-weight: 700;
+}
+
+.hero-join a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .hero-facts {
   display: grid;
   grid-template-columns: 1.18fr 1fr 1.25fr;
-  margin-top: 48px;
+  margin-top: 26px;
   padding-top: 24px;
   border-top: 1px solid rgba(247, 244, 235, 0.2);
   gap: 20px;

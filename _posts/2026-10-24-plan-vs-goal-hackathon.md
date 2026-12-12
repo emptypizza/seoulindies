@@ -5,7 +5,7 @@ description: "2026년 10월 25일 15시. AI 슬롭에 맡기지 않고, 창작�
 date: 2026-10-24
 event_date: 2026-10-25
 permalink: /2026/10/10/plan-vs-goal-hackathon.html
-event_status: upcoming
+event_status: ended
 image: "/images/banner-dark.png"
 ---
 
@@ -42,7 +42,7 @@ image: "/images/banner-dark.png"
 | 시간 | **15시** |
 | 주제 | **plan vs goal — 창작 주권을 지키며 어떻게 시작하는가** |
 | 조건 | 에이전트 도구를 쓰되, 범위·승인·폐기 결정은 창작자가 한다 |
-| 신청 | [plusalpha.top@gmail.com](mailto:plusalpha.top@gmail.com) · [Discord](https://discord.com/channels/1254322371511324692) · [카카오톡 오픈채팅](https://open.kakao.com/o/pIxN9iFi) |
+| 다음 모임 문의 | [plusalpha.top@gmail.com](mailto:plusalpha.top@gmail.com) · [Discord 가입하기]({{ site.join_url }}) · [카카오톡 오픈채팅]({{ site.kakao_url }}) |
 
 ---
 
@@ -383,5 +383,5 @@ plan vs goal.
 ## Contact
 
 - 문의/신청: [plusalpha.top@gmail.com](mailto:plusalpha.top@gmail.com)
-- Discord: [참여 · 일정 안내](https://discord.com/channels/1254322371511324692)
-- 카카오톡 오픈채팅: [참여 · 일정 안내](https://open.kakao.com/o/pIxN9iFi)
+- [Discord 가입하기]({{ site.join_url }}) · [기존 회원 서버 열기]({{ site.discord_member_url }})
+- 카카오톡 오픈채팅: [참여 · 일정 안내]({{ site.kakao_url }})
