@@ -910,21 +910,6 @@
   background: var(--ink-850);
 }
 
-.section-heading--row {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  max-width: none;
-}
-
-.section-heading--row h2 {
-  font-size: clamp(48px, 6vw, 72px);
-}
-
-.section-heading--row > p {
-  margin: 0 0 9px;
-}
-
 .post-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1319,14 +1304,6 @@
 
   .post-card__cover {
     height: 210px;
-  }
-
-  .section-heading--row {
-    display: block;
-  }
-
-  .section-heading--row > p {
-    margin-top: 12px;
   }
 
   .final-cta {

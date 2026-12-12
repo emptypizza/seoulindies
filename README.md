@@ -1,6 +1,6 @@
 # 서울인디게임즈
 
-서울 강남역에서 모이는 인디게임 바이브코딩(에이전틱 코딩) 스터디 사이트입니다.
+서울 홍대입구역에서 모이는 인디게임 바이브코딩(에이전틱 코딩) 스터디 사이트입니다.
 목표 한 줄에서 시작해 에이전트와 만들고, 플레이되는 빌드로 확인합니다.
 
 - 공개 사이트: <https://emptypizza.github.io/seoulindies/>
@@ -33,5 +33,6 @@ ruby -rjekyll -e 'Jekyll::Commands::Build.process({"source" => ".", "destination
 ## 배포
 
 GitHub Pages에서 **Deploy from a branch → main → / (root)** 로 게시합니다.
-`baseurl: /seoulindies`를 유지하고, 배포 후 [홈](https://emptypizza.github.io/seoulindies/)과 [세미나](https://emptypizza.github.io/seoulindies/study/)에서 글과 이미지가 열리는지 확인합니다.
+`baseurl: /seoulindies`를 유지하고, 배포 후 [뉴스/새소식](https://emptypizza.github.io/seoulindies/#news)에서 최신 글과 이전 소식이 열리는지 확인합니다.
+[세미나](https://emptypizza.github.io/seoulindies/study/)는 메뉴와 제목만 유지하고 본문을 비워 둡니다.
 스터디 봇과 기획 문서는 저장소에서만 관리하며 Jekyll 배포 대상에서 제외합니다.

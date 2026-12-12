@@ -1,7 +1,6 @@
 ---
 layout: home
 title: 서울인디게임즈
-description: 서울 강남역에서 모이는 인디게임 바이브코딩 스터디. 목표 한 줄에서 시작해 에이전트와 만들고, 플레이되는 빌드로 확인합니다.
 ---
 
 <section class="home-hero" aria-labelledby="hero-title">
@@ -14,9 +13,9 @@ description: 서울 강남역에서 모이는 인디게임 바이브코딩 스�
 
   <div class="home-container home-hero__inner">
     <div class="hero-copy">
-      <p class="eyebrow eyebrow--glow"><span></span> GANGNAM · AGENTIC INDIE STUDY</p>
+      <p class="eyebrow eyebrow--glow"><span></span> {{ site.meeting_area_en }} · AGENTIC INDIE STUDY</p>
       <h1 id="hero-title">인디게임을,<br><em>에이전트와 같이.</em></h1>
-      <p class="hero-lead">서울 강남역에서 모이는 인디게임 바이브코딩 스터디입니다. 목표 한 줄에서 시작해 에이전트와 만들고, 플레이되는 빌드로 확인합니다.</p>
+      <p class="hero-lead">{{ site.description | strip | escape }}</p>
 
       <div class="hero-actions">
         <a class="button button--primary" href="{{ site.join_url }}" target="_blank" rel="noopener noreferrer">
@@ -39,7 +38,7 @@ description: 서울 강남역에서 모이는 인디게임 바이브코딩 스�
         </div>
         <div>
           <dt>WHERE</dt>
-          <dd>{{ site.meeting_place }}</dd>
+          <dd>서울 {{ site.meeting_station }} · 상세 장소는 신청자에게 안내</dd>
         </div>
         <div>
           <dt>BRING</dt>
@@ -55,7 +54,7 @@ description: 서울 강남역에서 모이는 인디게임 바이브코딩 스�
     <span>VIBE CODING</span><i>✦</i>
     <span>AGENTIC</span><i>✦</i>
     <span>INDIE GAMES</span><i>✦</i>
-    <span>GANGNAM</span><i>✦</i>
+    <span>{{ site.meeting_area_en }}</span><i>✦</i>
     <span>PLAY THE BUILD</span>
   </div>
 </div>
@@ -98,7 +97,7 @@ description: 서울 강남역에서 모이는 인디게임 바이브코딩 스�
     <div class="section-heading">
       <p class="eyebrow">02 · VIBE CODING STUDY</p>
       <h2 id="lab-title">목표 한 줄에서<br><em>플레이되는 빌드까지.</em></h2>
-      <p>정해진 요일과 시각은 없습니다. 강남역에 모이면 오늘 만들 것을 정하고, 에이전트와 구현한 뒤 움직여 보는 빌드로 확인합니다.</p>
+      <p>정해진 요일과 시각은 없습니다. {{ site.meeting_station }}에 모이면 오늘 만들 것을 정하고, 에이전트와 구현한 뒤 움직여 보는 빌드로 확인합니다.</p>
     </div>
 
     <div class="lab-terminal" aria-hidden="true">
@@ -155,9 +154,9 @@ description: 서울 강남역에서 모이는 인디게임 바이브코딩 스�
           <p>웹 페이지나 메모로 끝내지 않습니다. 인디게임의 조작, 장면, 루프가 움직여야 합니다.</p>
         </article>
         <article class="lab-topic">
-          <span>GANGNAM</span>
+          <span>{{ site.meeting_area_en }}</span>
           <h3>화면을 같이</h3>
-          <p>각자 프로젝트를 가져옵니다. 강남역에 모이면 옆 사람의 빌드를 직접 눌러 보고, 막힌 워크플로를 나눕니다.</p>
+          <p>각자 프로젝트를 가져옵니다. {{ site.meeting_station }}에 모이면 옆 사람의 빌드를 직접 눌러 보고, 막힌 워크플로를 나눕니다.</p>
         </article>
       </div>
     </div>
@@ -257,16 +256,14 @@ description: 서울 강남역에서 모이는 인디게임 바이브코딩 스�
 
 <section class="section section--news" id="news" aria-labelledby="news-title">
   <div class="home-container">
-    <div class="section-heading section-heading--row">
-      <div>
-        <p class="eyebrow">05 · NEWS</p>
-        <h2 id="news-title">뉴스/새소식</h2>
-      </div>
-      <p><a class="text-link" href="{{ site.baseurl }}/study/">세미나 글 모아보기 →</a></p>
+    <div class="section-heading">
+      <p class="eyebrow">05 · NEWS</p>
+      <h2 id="news-title">뉴스/새소식</h2>
     </div>
 
+    {% assign recent_count = 3 %}
     <div class="post-grid">
-      {% for post in site.posts limit: 3 %}
+      {% for post in site.posts limit: recent_count %}
       <article class="post-card{% if post.thumbnail %} post-card--feature{% endif %}">
         <a href="{{ post.url | prepend: site.baseurl }}" aria-label="{{ post.title | escape }}">
           {% if post.thumbnail %}
@@ -291,6 +288,22 @@ description: 서울 강남역에서 모이는 인디게임 바이브코딩 스�
       </article>
       {% endfor %}
     </div>
+
+    {% if site.posts.size > recent_count %}
+    <details class="news-archive">
+      <summary>이전 소식</summary>
+      <ul>
+        {% for post in site.posts offset: recent_count %}
+        <li>
+          <a href="{{ post.url | relative_url }}">
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+            <span>{{ post.title | escape }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% endif %}
   </div>
 </section>
 
@@ -299,7 +312,7 @@ description: 서울 강남역에서 모이는 인디게임 바이브코딩 스�
   <div class="home-container">
     <p class="eyebrow eyebrow--glow">NEXT SESSION · DISCORD</p>
     <h2 id="cta-title">다음 스터디는<br><em>공지로 만납니다.</em></h2>
-    <p>정해진 요일과 시각은 없습니다.<br>강남역 회차는 Discord와 카카오톡에서 안내합니다.</p>
+    <p>정해진 요일과 시각은 없습니다.<br>{{ site.meeting_station }} 모임 일정은 Discord와 카카오톡에서 안내합니다.</p>
     <div class="final-cta__actions">
       <a class="button button--primary button--large" href="{{ site.join_url }}" target="_blank" rel="noopener noreferrer">
         Discord 가입하기 <span aria-hidden="true">↗</span>

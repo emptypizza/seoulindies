@@ -1,15 +1,15 @@
 ---
 layout: post
 title: "서울인디게임즈 — 바이브코딩 스터디 참여 안내"
-description: "서울 강남역에서 모이는 인디게임 바이브코딩 스터디. 목표 한 줄에서 에이전트와 만들고, 플레이되는 빌드로 확인합니다."
+description: "서울 홍대입구역에서 모이는 인디게임 바이브코딩 스터디의 일정 확인 방법, 준비물과 Discord 가입 방법을 안내합니다."
 image: "/images/seoul-indies-hero.jpg"
 ---
 
-![서울 강남역에서 에이전트와 함께 인디게임을 만드는 스터디]({{ site.baseurl }}/images/seoul-indies-hero.jpg){: .hero-image .hero-image--wide }
+![서울 {{ site.meeting_station }}에서 에이전트와 함께 인디게임을 만드는 스터디]({{ site.baseurl }}/images/seoul-indies-hero.jpg){: .hero-image .hero-image--wide }
 
 > **인디게임을, 에이전트와 같이.**
 > 목표 한 줄에서 시작해 에이전트와 만들고,
-> 플레이되는 빌드로 확인하는 강남역 스터디입니다.
+> 플레이되는 빌드로 확인하는 {{ site.meeting_station }} 스터디입니다.
 
 ---
 
@@ -19,7 +19,7 @@ image: "/images/seoul-indies-hero.jpg"
 | ---- | ---- |
 | 모임 | 서울인디게임즈 · 인디게임 바이브코딩 스터디 |
 | 방식 | **GOAL → AGENT → PLAY → TRACE** |
-| 장소 | 서울 강남역 · 상세 장소는 신청자에게 회차별로 안내 |
+| 장소 | 서울 {{ site.meeting_station }} · 상세 장소는 신청자에게 회차별로 안내 |
 | 일정 | 정해진 요일·시각 없음. 회차 공지는 Discord · 카카오톡 |
 | 대상 | 에이전트로 게임을 실험하는 사람 · 워크플로를 바꾸는 제작자 · 기획/아트 · 프로토타입부터 시작하는 사람 |
 | 참여 | [Discord 가입하기]({{ site.join_url }}) · [카카오톡 오픈채팅]({{ site.kakao_url }}) |
@@ -37,7 +37,7 @@ image: "/images/seoul-indies-hero.jpg"
 4. **TRACE.** 통한 프롬프트, 막힌 지점, 다음에 시도할 한 가지를 기록합니다.
 
 정해진 요일과 시각은 없습니다.
-강남역에서 여는 회차는 Discord와 카카오톡에서 안내합니다.
+{{ site.meeting_station }} 모임 일정은 Discord와 카카오톡에서 안내합니다.
 
 ## 누가 올 수 있나요?
 

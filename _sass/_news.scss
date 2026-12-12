@@ -1,6 +1,36 @@
-.section--news .text-link {
-  margin-top: 0;
-  font-size: 15px;
+.section--news .section-heading h2 {
+  font-size: clamp(48px, 6vw, 72px);
+}
+
+.news-archive {
+  margin-top: 24px;
+  border-block: 1px solid var(--line);
+}
+
+.news-archive summary {
+  padding-block: 16px;
+  color: var(--cyan);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.news-archive a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 2px 24px;
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.news-archive time {
+  color: var(--paper-muted);
+  font: 12px var(--font-mono);
+}
+
+.news-archive a:hover,
+.news-archive a:focus-visible {
+  color: var(--cyan);
 }
 
 // The featured card frames the lower part of the text-free gamepad illustration.
@@ -237,6 +267,10 @@
 
   .section--news .section-heading {
     margin-bottom: 28px;
+  }
+
+  .news-archive a {
+    grid-template-columns: 1fr;
   }
 
   .post-card--feature > a {
