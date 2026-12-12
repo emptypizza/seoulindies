@@ -1,0 +1,301 @@
+.section--news .text-link {
+  margin-top: 0;
+  font-size: 15px;
+}
+
+// The featured card frames the lower part of the text-free gamepad illustration.
+.post-card--feature {
+  grid-column: 1 / -1;
+  background: linear-gradient(118deg, #16143a, var(--ink-900) 85%);
+}
+
+.post-card--feature > a {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.post-card__art {
+  position: relative;
+  min-height: clamp(300px, 31vw, 390px);
+  overflow: hidden;
+}
+
+.post-card__art img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 74%;
+}
+
+.issue-label {
+  display: inline-block;
+  padding: 5px 9px;
+  background: var(--cyan);
+  color: var(--ink-950);
+  font: 800 11px/1.4 var(--font-mono);
+  letter-spacing: .08em;
+}
+
+.post-card--feature .post-card__body {
+  align-self: center;
+  padding: clamp(28px, 4vw, 56px);
+}
+
+.post-card--feature time {
+  display: inline-block;
+  margin: 0 0 0 14px;
+  font-size: 13px;
+}
+
+.post-card--feature h3 {
+  max-width: none;
+  margin-block: 20px 14px;
+  font-size: clamp(26px, 3vw, 40px);
+  letter-spacing: -.045em;
+  line-height: 1.23;
+  text-wrap: balance;
+}
+
+.post-card--feature p {
+  max-width: 400px;
+  color: var(--paper-muted);
+  font-size: 16px;
+  text-wrap: pretty;
+}
+
+.post-card--feature .post-card__arrow {
+  right: 22px;
+  bottom: 14px;
+}
+
+.post--issue .post-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 28px;
+}
+
+.post--issue .post-back {
+  width: 100%;
+  margin: 0 0 14px;
+  font-size: 14px;
+}
+
+.post--issue .post-meta {
+  margin: 0;
+  font-size: 14px;
+}
+
+.post--issue .post-title {
+  order: 1;
+  flex-basis: 100%;
+  text-wrap: balance;
+  font-size: clamp(32px, 5.8vw, 57px);
+  line-height: 1.16;
+}
+
+.issue-opening {
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  gap: 32px;
+  align-items: center;
+  margin-block: 40px 70px;
+}
+
+.issue-cover img,
+.issue-story img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+
+.issue-toc h2 {
+  margin: 0 0 12px;
+  font-size: 21px;
+}
+
+.issue-toc ol {
+  padding: 0;
+  list-style: none;
+}
+
+.issue-toc li + li {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.issue-toc a {
+  display: flex;
+  align-items: baseline;
+  gap: 13px;
+  padding-block: 8px;
+  font-size: 15px;
+  line-height: 1.65;
+  text-decoration: none;
+  color: var(--paper);
+}
+
+.issue-toc a:hover {
+  color: var(--cyan);
+  text-decoration: underline;
+}
+
+.issue-toc span,
+.issue-story h2 span {
+  flex: none;
+  white-space: nowrap;
+  color: var(--cyan);
+  font: 700 13px/1.4 var(--font-mono);
+}
+
+.issue-story {
+  padding-block: 36px 64px;
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+
+.issue-story h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin: 0 0 24px;
+  font-size: clamp(24px, 4.2vw, 34px);
+  text-wrap: balance;
+}
+
+.issue-story h2 span {
+  font-size: .78em;
+}
+
+.issue-story img,
+.issue-forecast {
+  margin-bottom: 24px;
+}
+
+.issue-forecast strong {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 3px 7px;
+  color: var(--coral);
+  border: 1px solid currentColor;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.experiment {
+  margin-block: 24px;
+  padding: 22px 26px;
+  border-left: 3px solid var(--cyan);
+  background: var(--ink-850);
+}
+
+.experiment h3 {
+  margin: 0 0 9px;
+  color: var(--cyan-soft);
+  font-size: 19px;
+}
+
+.issue-links {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--paper-muted);
+  font-size: 14px;
+}
+
+.issue-links p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 15px;
+}
+
+.issue-close {
+  margin: 0;
+  border-block: 1px solid var(--line);
+  padding-block: 32px;
+}
+
+.issue-close h2 {
+  margin: 0 0 14px;
+}
+
+.issue-close a {
+  display: inline-block;
+  margin: 18px 22px 0 0;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .section--news {
+    padding-top: 50px;
+  }
+
+  .section--news .section-heading {
+    margin-bottom: 28px;
+  }
+
+  .post-card--feature > a {
+    grid-template-columns: 1fr;
+  }
+
+  .post-card__art {
+    min-height: 0;
+    aspect-ratio: 3 / 2;
+  }
+
+  .post-card--feature .post-card__body {
+    padding: 24px 20px 46px;
+  }
+
+  .post-card--feature h3 {
+    margin-top: 10px;
+  }
+
+  .post-card--feature p {
+    max-width: none;
+    font-size: 15px;
+  }
+
+  .post--issue .post-header {
+    gap: 12px;
+  }
+
+  .issue-opening {
+    grid-template-columns: 1fr;
+    margin-block: 28px 44px;
+  }
+
+  .issue-cover {
+    width: min(100%, 360px);
+    margin: auto;
+  }
+
+  .issue-toc a {
+    padding-block: 11px;
+  }
+
+  .issue-story {
+    padding-block: 28px 44px;
+  }
+
+  .issue-story h2 {
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .experiment {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 355px) {
+  .post-card--feature time {
+    display: block;
+    margin: 12px 0 0;
+  }
+}

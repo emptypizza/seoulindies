@@ -262,21 +262,29 @@ description: 서울 강남역에서 모이는 인디게임 바이브코딩 스�
         <p class="eyebrow">05 · NEWS</p>
         <h2 id="news-title">뉴스/새소식</h2>
       </div>
-      <p>실험과 실패도 다음 빌드의 재료로 남깁니다. <a href="{{ site.baseurl }}/study/">세미나에 필요한 글</a></p>
+      <p><a class="text-link" href="{{ site.baseurl }}/study/">세미나 글 모아보기 →</a></p>
     </div>
 
     <div class="post-grid">
       {% for post in site.posts limit: 3 %}
-      <article class="post-card">
-        <a href="{{ post.url | prepend: site.baseurl }}" aria-label="{{ post.title }}">
+      <article class="post-card{% if post.thumbnail %} post-card--feature{% endif %}">
+        <a href="{{ post.url | prepend: site.baseurl }}" aria-label="{{ post.title | escape }}">
+          {% if post.thumbnail %}
+          <div class="post-card__art">
+            <img src="{{ post.thumbnail | relative_url }}" alt="" width="1120" height="1400" loading="lazy">
+          </div>
+          {% else %}
           <div class="post-card__cover post-card__cover--{{ forloop.index }}">
             <span>{% if post.event_status == "ended" %}PAST EVENT{% elsif post.event_status == "upcoming" %}NEXT EVENT{% else %}DEVLOG {{ forloop.index | prepend: '0' }}{% endif %}</span>
             <i aria-hidden="true"></i>
           </div>
+          {% endif %}
           <div class="post-card__body">
             {% assign card_date = post.event_date | default: post.date %}
+            {% if post.news_label %}<span class="issue-label">{{ post.news_label }}</span>{% endif %}
             <time datetime="{{ card_date | date_to_xmlschema }}">{{ card_date | date: "%Y.%m.%d" }}</time>
-            <h3>{{ post.title }}</h3>
+            <h3>{{ post.title | escape }}</h3>
+            {% if post.thumbnail %}<p>{{ post.description | escape }}</p>{% endif %}
             <span class="post-card__arrow" aria-hidden="true">↗</span>
           </div>
         </a>
