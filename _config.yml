@@ -21,5 +21,7 @@ exclude:
     "Gemfile.lock",
     "Gemfile",
     "README.md",
+    "grok-discord-bot",
+    "docs",
     "*.log",
   ]

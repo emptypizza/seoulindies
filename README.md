@@ -31,4 +31,6 @@ ruby -rjekyll -e 'Jekyll::Commands::Build.process({"source" => ".", "destination
 
 ## 배포
 
-`main` 브랜치가 GitHub Pages의 소스입니다. `baseurl: /seoulindies` 설정을 유지해야 하위 경로의 CSS와 이미지가 정상적으로 로드됩니다.
+GitHub Pages에서 **Deploy from a branch → main → / (root)** 로 게시합니다.
+`baseurl: /seoulindies`를 유지하고, 배포 후 [홈](https://emptypizza.github.io/seoulindies/)과 [세미나](https://emptypizza.github.io/seoulindies/study/)에서 글과 이미지가 열리는지 확인합니다.
+스터디 봇과 기획 문서는 저장소에서만 관리하며 Jekyll 배포 대상에서 제외합니다.
