@@ -264,24 +264,26 @@ title: 서울인디게임즈
     {% assign recent_count = 3 %}
     <div class="post-grid">
       {% for post in site.posts limit: recent_count %}
-      <article class="post-card{% if post.thumbnail %} post-card--feature{% endif %}">
+      {% assign is_feature = false %}
+      {% if forloop.first and post.thumbnail %}{% assign is_feature = true %}{% endif %}
+      <article class="post-card{% if is_feature %} post-card--feature{% endif %}">
         <a href="{{ post.url | prepend: site.baseurl }}" aria-label="{{ post.title | escape }}">
-          {% if post.thumbnail %}
+          {% if is_feature %}
           <div class="post-card__art">
             <img src="{{ post.thumbnail | relative_url }}" alt="" width="1120" height="1400" loading="lazy">
           </div>
           {% else %}
           <div class="post-card__cover post-card__cover--{{ forloop.index }}">
-            <span>{% if post.event_status == "ended" %}PAST EVENT{% elsif post.event_status == "upcoming" %}NEXT EVENT{% else %}DEVLOG {{ forloop.index | prepend: '0' }}{% endif %}</span>
+            <span>{% if post.event_status == "ended" %}PAST EVENT{% elsif post.event_status == "upcoming" %}NEXT EVENT{% elsif post.news_label %}{{ post.news_label | escape }}{% else %}DEVLOG {{ forloop.index | prepend: '0' }}{% endif %}</span>
             <i aria-hidden="true"></i>
           </div>
           {% endif %}
           <div class="post-card__body">
             {% assign card_date = post.event_date | default: post.date %}
-            {% if post.news_label %}<span class="issue-label">{{ post.news_label }}</span>{% endif %}
+            {% if is_feature and post.news_label %}<span class="issue-label">{{ post.news_label }}</span>{% endif %}
             <time datetime="{{ card_date | date_to_xmlschema }}">{{ card_date | date: "%Y.%m.%d" }}</time>
             <h3>{{ post.title | escape }}</h3>
-            {% if post.thumbnail %}<p>{{ post.description | escape }}</p>{% endif %}
+            {% if is_feature %}<p>{{ post.description | escape }}</p>{% endif %}
             <span class="post-card__arrow" aria-hidden="true">↗</span>
           </div>
         </a>

@@ -977,6 +977,14 @@
     #191434;
 }
 
+.post-card__cover--3 {
+  color: var(--cyan);
+  background:
+    linear-gradient(135deg, rgba(54, 231, 240, 0.18), transparent 42%),
+    linear-gradient(315deg, rgba(140, 108, 255, 0.18), transparent 44%),
+    #111838;
+}
+
 .post-card__cover > span {
   position: absolute;
   z-index: 2;
