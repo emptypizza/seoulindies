@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "서울인디게임즈 — 바이브코딩 스터디 참여 안내"
-description: "서울 홍대입구역에서 모이는 인디게임 바이브코딩 스터디의 일정 확인 방법, 준비물과 Discord 가입 방법을 안내합니다."
+title: "서울에이전틱코딩스터디 — 참여 안내"
+description: "서울 홍대입구역에서 모이는 서울에이전틱코딩스터디(인디게임 바이브코딩 스터디)의 일정 확인 방법, 준비물과 Discord 가입 방법을 안내합니다."
 image: "/images/seoul-indies-hero.jpg"
 ---
 
@@ -17,7 +17,7 @@ image: "/images/seoul-indies-hero.jpg"
 
 | 항목 | 내용 |
 | ---- | ---- |
-| 모임 | 서울인디게임즈 · 인디게임 바이브코딩 스터디 |
+| 모임 | 서울에이전틱코딩스터디 · 인디게임 바이브코딩 스터디 |
 | 방식 | **GOAL → AGENT → PLAY → TRACE** |
 | 장소 | 서울 {{ site.meeting_station }} · 상세 장소는 신청자에게 회차별로 안내 |
 | 일정 | 정해진 요일·시각 없음. 회차 공지는 Discord · 카카오톡 |
@@ -68,7 +68,7 @@ image: "/images/seoul-indies-hero.jpg"
 
 ## 참여 방법
 
-1. [Discord 가입하기]({{ site.join_url }})를 눌러 **서울바이브코딩스터디(인디게임)** 서버에 들어오세요. 이미 가입했다면 [기존 회원 서버 열기]({{ site.discord_member_url }})를 이용하세요.
+1. [Discord 가입하기]({{ site.join_url }})를 눌러 **서울에이전틱코딩스터디** 서버에 들어오세요. 이미 가입했다면 [기존 회원 서버 열기]({{ site.discord_member_url }})를 이용하세요.
 2. **📢공지** 채널에서 다음 모임의 일정과 참여 방법을 확인하세요.
 3. 노트북과 함께 이번 모임에서 만들어 볼 게임의 한 장면을 생각해 오세요.
 

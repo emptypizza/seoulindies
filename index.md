@@ -1,6 +1,6 @@
 ---
 layout: home
-title: 서울인디게임즈
+title: 서울에이전틱코딩스터디
 ---
 
 <section class="home-hero" aria-labelledby="hero-title">
@@ -13,7 +13,7 @@ title: 서울인디게임즈
 
   <div class="home-container home-hero__inner">
     <div class="hero-copy">
-      <p class="eyebrow eyebrow--glow"><span></span> {{ site.meeting_area_en }} · AGENTIC INDIE STUDY</p>
+      <p class="eyebrow eyebrow--glow"><span></span> {{ site.meeting_area_en }} · AGENTIC CODING STUDY</p>
       <h1 id="hero-title">인디게임을,<br><em>에이전트와 같이.</em></h1>
       <p class="hero-lead">{{ site.description | strip | escape }}</p>
 
@@ -49,7 +49,7 @@ title: 서울인디게임즈
   </div>
 </section>
 
-<div class="signal-strip" aria-label="서울인디게임즈 핵심 활동">
+<div class="signal-strip" aria-label="{{ site.title }} 핵심 활동">
   <div>
     <span>VIBE CODING</span><i>✦</i>
     <span>AGENTIC</span><i>✦</i>
@@ -66,7 +66,7 @@ title: 서울인디게임즈
         <p class="eyebrow">01 · STUDY SPIRIT</p>
         <h2 id="spirit-title">흐름으로 시작하고,<br><em>빌드로 끝냅니다.</em></h2>
       </div>
-      <p>서울인디게임즈는 강연을 듣고 명함을 돌리는 자리가 아닙니다. 목표 한 줄을 적고, 에이전트와 구현하고, 플레이되는 화면으로 확인하는 인디게임 스터디입니다.</p>
+      <p>{{ site.title }}는 강연을 듣고 명함을 돌리는 자리가 아닙니다. 목표 한 줄을 적고, 에이전트와 구현하고, 플레이되는 화면으로 확인하는 인디게임 에이전틱 코딩 스터디입니다.</p>
     </div>
 
     <div class="spirit-grid">
