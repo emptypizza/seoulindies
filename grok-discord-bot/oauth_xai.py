@@ -1,16 +1,13 @@
-"""Browser OAuth for a Grok Heavy / SuperGrok subscription.
-
-The Discord bot calls api.x.ai with the access token from this login.
-That token spends the subscription quota, not console.x.ai API credits.
-"""
+"""Optional loopback OAuth for installations already using the xAI login flow."""
 
 from __future__ import annotations
 
 import base64
 import hashlib
 import json
-import os
+import math
 import secrets
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -18,6 +15,8 @@ import urllib.request
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+from storage import write_private_json
 
 CLIENT_ID = "b1a00492-073a-47ea-816f-4c329264a828"
 SCOPE = "openid profile email offline_access grok-cli:access api:access"
@@ -28,6 +27,7 @@ REDIRECT_URI = f"http://{REDIRECT_HOST}:{REDIRECT_PORT}{REDIRECT_PATH}"
 DISCOVERY_URL = "https://auth.x.ai/.well-known/openid-configuration"
 TOKEN_PATH = Path(__file__).resolve().parent / "oauth" / "xai_oauth_tokens.json"
 REFRESH_SKEW_SECONDS = 15 * 60
+_REFRESH_LOCK = threading.Lock()
 
 
 def _b64url(data: bytes) -> str:
@@ -40,15 +40,26 @@ def _pkce_pair() -> tuple[str, str]:
     return verifier, challenge
 
 
+def _request_json(request: str | urllib.request.Request, timeout: int) -> dict:
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as error:
+        error.close()
+        raise
+
+
 def _discover() -> dict:
     try:
-        with urllib.request.urlopen(DISCOVERY_URL, timeout=10) as response:
-            data = json.loads(response.read().decode("utf-8"))
+        data = _request_json(DISCOVERY_URL, timeout=10)
+        if not isinstance(data, dict) or data.get("issuer") != "https://auth.x.ai":
+            return {}
         return {
-            "authorization_endpoint": data.get("authorization_endpoint"),
-            "token_endpoint": data.get("token_endpoint"),
+            key: value
+            for key in ("authorization_endpoint", "token_endpoint")
+            if isinstance(value := data.get(key), str) and value.startswith("https://auth.x.ai/")
         }
-    except Exception:
+    except (OSError, ValueError):
         return {}
 
 
@@ -59,8 +70,7 @@ def _token_endpoint() -> str:
 def _post_form(url: str, fields: dict) -> dict:
     body = urllib.parse.urlencode(fields).encode("utf-8")
     request = urllib.request.Request(url, data=body, method="POST")
-    with urllib.request.urlopen(request, timeout=20) as response:
-        return json.loads(response.read().decode("utf-8"))
+    return _request_json(request, timeout=20)
 
 
 def _read_tokens() -> dict | None:
@@ -68,38 +78,52 @@ def _read_tokens() -> dict | None:
         return None
     try:
         payload = json.loads(TOKEN_PATH.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, ValueError):
         return None
     tokens = payload.get("tokens") if isinstance(payload, dict) else None
-    if not isinstance(tokens, dict) or not tokens.get("access_token"):
+    if not isinstance(tokens, dict) or not isinstance(tokens.get("access_token"), str):
+        return None
+    if not tokens["access_token"].strip():
         return None
     return tokens
 
 
 def _write_tokens(tokens: dict) -> None:
-    TOKEN_PATH.parent.mkdir(parents=True, exist_ok=True)
-    temporary = TOKEN_PATH.with_suffix(".json.tmp")
-    temporary.write_text(
-        json.dumps({"version": 1, "tokens": tokens}, indent=2),
-        encoding="utf-8",
-    )
-    os.replace(temporary, TOKEN_PATH)
-    try:
-        os.chmod(TOKEN_PATH, 0o600)
-    except OSError:
-        pass
+    write_private_json(TOKEN_PATH, {"version": 1, "tokens": tokens})
 
 
 def _expires_soon(tokens: dict) -> bool:
-    expires_at = tokens.get("expires_at")
-    if not expires_at:
+    try:
+        expiration = float(tokens.get("expires_at", 0))
+    except (TypeError, ValueError, OverflowError):
         return True
-    return time.time() + REFRESH_SKEW_SECONDS >= float(expires_at)
+    return not math.isfinite(expiration) or time.time() + REFRESH_SKEW_SECONDS >= expiration
+
+
+def _issued_tokens(issued: dict, previous_refresh: str | None = None) -> dict | None:
+    if not isinstance(issued, dict):
+        return None
+    access = issued.get("access_token")
+    if not isinstance(access, str) or not access.strip():
+        return None
+    try:
+        lifetime = float(issued.get("expires_in", 3600))
+    except (TypeError, ValueError, OverflowError):
+        return None
+    if not math.isfinite(lifetime) or lifetime <= 0:
+        return None
+    return {
+        "access_token": access,
+        "refresh_token": issued.get("refresh_token") or previous_refresh,
+        "token_type": issued.get("token_type", "Bearer"),
+        "expires_at": time.time() + lifetime,
+        "scope": issued.get("scope"),
+    }
 
 
 def _refresh(tokens: dict) -> dict | None:
     refresh_token = tokens.get("refresh_token")
-    if not refresh_token:
+    if not isinstance(refresh_token, str) or not refresh_token:
         return None
     try:
         issued = _post_form(
@@ -110,32 +134,24 @@ def _refresh(tokens: dict) -> dict | None:
                 "client_id": CLIENT_ID,
             },
         )
-    except (urllib.error.URLError, json.JSONDecodeError, TimeoutError):
+    except (OSError, ValueError):
         return None
-    access_token = issued.get("access_token")
-    if not access_token:
-        return None
-    return {
-        "access_token": access_token,
-        "refresh_token": issued.get("refresh_token") or refresh_token,
-        "token_type": issued.get("token_type", "Bearer"),
-        "expires_at": time.time() + int(issued.get("expires_in", 3600)),
-        "scope": issued.get("scope"),
-    }
+    return _issued_tokens(issued, refresh_token)
 
 
 def get_access_token() -> str | None:
-    tokens = _read_tokens()
-    if not tokens:
-        return None
-    if _expires_soon(tokens):
-        refreshed = _refresh(tokens)
-        if not refreshed:
+    # Multiple Discord channels can request a token at once. Rotate only once.
+    with _REFRESH_LOCK:
+        tokens = _read_tokens()
+        if not tokens:
             return None
-        tokens = refreshed
-        _write_tokens(tokens)
-    access_token = tokens.get("access_token")
-    return access_token or None
+        if _expires_soon(tokens):
+            refreshed = _refresh(tokens)
+            if not refreshed:
+                return None
+            tokens = refreshed
+            _write_tokens(tokens)
+        return tokens["access_token"]
 
 
 def token_shape() -> dict:
@@ -150,23 +166,32 @@ def token_shape() -> dict:
 
 
 class _Callback(BaseHTTPRequestHandler):
-    code = None
-    state = None
-    error = None
-
     def do_GET(self):
-        query = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
-        _Callback.code = (query.get("code") or [None])[0]
-        _Callback.state = (query.get("state") or [None])[0]
-        _Callback.error = (query.get("error") or [None])[0]
+        url = urllib.parse.urlsplit(self.path)
+        if url.path != REDIRECT_PATH:
+            self.send_error(404)
+            return
+        query = urllib.parse.parse_qs(url.query)
+        code = query.get("code", [None])[0]
+        error = query.get("error", [None])[0]
+        if query.get("state") != [self.server.expected_state] or not (code or error):
+            self.send_error(400)
+            return
+        with self.server.callback_lock:
+            if self.server.code or self.server.error:
+                self.send_error(409)
+                return
+            self.server.code, self.server.error = code, error
         body = (
-            "<h1>로그인되었습니다</h1><p>이 탭을 닫아도 됩니다.</p>"
-            if not _Callback.error
-            else f"<h1>로그인 실패</h1><p>{_Callback.error}</p>"
+            "로그인 요청이 취소되었습니다."
+            if error
+            else "인증 응답을 받았습니다. 터미널에서 완료 여부를 확인하세요."
         )
         payload = body.encode("utf-8")
         self.send_response(200)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("Content-Length", str(len(payload)))
         self.end_headers()
         self.wfile.write(payload)
@@ -194,62 +219,49 @@ def login(timeout: float = 600.0) -> bool:
         }
     )
     auth_url = f"{authorize}?{query}"
-    print(auth_url, flush=True)
-    try:
-        webbrowser.open(auth_url)
-    except Exception:
-        pass
-
-    _Callback.code = None
-    _Callback.state = None
-    _Callback.error = None
     try:
         server = ThreadingHTTPServer((REDIRECT_HOST, REDIRECT_PORT), _Callback)
     except OSError as error:
         print(f"callback port {REDIRECT_PORT} is busy: {error}", flush=True)
         return False
-    server.timeout = 1.0
-    deadline = time.time() + timeout
-    try:
-        while time.time() < deadline and not (_Callback.code or _Callback.error):
+    with server:
+        server.expected_state = state
+        server.callback_lock = threading.Lock()
+        server.code = server.error = None
+        server.timeout = 0.5
+        deadline = time.monotonic() + timeout
+        try:
+            opened = webbrowser.open(auth_url)
+        except (webbrowser.Error, OSError):
+            opened = False
+        if not opened:
+            print(auth_url, flush=True)
+        while time.monotonic() < deadline and not (server.code or server.error):
             server.handle_request()
-    finally:
-        server.server_close()
 
-    if _Callback.error or not _Callback.code or _Callback.state != state:
+    if server.error or not server.code:
         print("login did not finish", flush=True)
         return False
-
     try:
         issued = _post_form(
-            _token_endpoint(),
+            endpoints.get("token_endpoint") or "https://auth.x.ai/oauth2/token",
             {
                 "grant_type": "authorization_code",
-                "code": _Callback.code,
+                "code": server.code,
                 "redirect_uri": REDIRECT_URI,
                 "client_id": CLIENT_ID,
                 "code_verifier": verifier,
             },
         )
-    except urllib.error.HTTPError as error:
-        detail = error.read().decode("utf-8", errors="replace")[:300]
-        print(f"token exchange failed: {error.code} {detail}", flush=True)
+        tokens = _issued_tokens(issued)
+        if not tokens:
+            print("token exchange returned invalid data", flush=True)
+            return False
+        _write_tokens(tokens)
+    except (OSError, ValueError) as error:
+        print(f"login failed ({type(error).__name__})", flush=True)
         return False
-
-    access_token = issued.get("access_token")
-    if not access_token:
-        print("token exchange returned no access token", flush=True)
-        return False
-    _write_tokens(
-        {
-            "access_token": access_token,
-            "refresh_token": issued.get("refresh_token"),
-            "token_type": issued.get("token_type", "Bearer"),
-            "expires_at": time.time() + int(issued.get("expires_in", 3600)),
-            "scope": issued.get("scope"),
-        }
-    )
-    print(f"saved {TOKEN_PATH} access_len={len(access_token)}", flush=True)
+    print(f"saved {TOKEN_PATH}", flush=True)
     return True
 
 

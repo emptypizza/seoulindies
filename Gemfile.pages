@@ -1,0 +1,14 @@
+source "https://rubygems.org"
+
+# The rendering dependencies used by this site on GitHub Pages.
+# The full github-pages gem pulls in CommonMarker, which cannot run on Ruby 4.
+gem "jekyll", "3.10.0"
+gem "jekyll-sass-converter", "1.5.2"
+gem "jekyll-sitemap", "1.4.0"
+gem "kramdown", "2.4.0"
+gem "kramdown-parser-gfm", "1.1.0"
+gem "liquid", "4.0.4"
+gem "base64"
+gem "csv"
+gem "webrick"
+gem "bigdecimal" # Liquid on Ruby 3.4+

@@ -1,6 +1,9 @@
 ---
 layout: post
 title: "에이전틱 코딩은 어떻게 공부하는가"
+thumbnail: /images/study/study-agentic.svg
+thumbnail_width: 1200
+thumbnail_height: 720
 description: "같은 과제를 말만으로, 그리고 기준을 파일로 둔 뒤에 다시 시킨다."
 ---
 

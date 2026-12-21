@@ -1,22 +1,23 @@
 <header class="site-header">
   <div class="site-header__inner">
-    <a class="brand" href="{{ site.baseurl }}/" aria-label="{{ site.title }} 홈">
-      <img class="brand__mark" src="{{ site.baseurl }}/images/study-seal.png" alt="" width="48" height="48">
+    <a class="brand" href="{{ site.baseurl }}/">
+      <img class="brand__mark" src="{{ site.baseurl }}/images/study-seal-128.webp" alt="" width="48" height="48">
       <span class="brand__copy">
-        <strong>{{ site.title_en }}</strong>
-        <small>{{ site.title }}</small>
+        <strong>{{ site.title }}</strong>
+        <small lang="en">{{ site.title_en }}</small>
       </span>
+      <span class="sr-only">홈</span>
     </a>
 
     <nav class="desktop-nav" aria-label="주요 메뉴">
-      <a href="{{ site.baseurl }}/#spirit">스터디 안내</a>
-      <a href="{{ site.baseurl }}/#ai-lab">바이브코딩</a>
-      <a href="{{ site.baseurl }}/#projects">메이커 프로젝트</a>
-      <a href="{{ site.baseurl }}/#news">뉴스/새소식</a>
-      <a href="{{ site.baseurl }}/study/">세미나</a>
+      {% include menu.html %}
     </nav>
 
-    <div class="header-actions" aria-label="커뮤니티 참여 채널">
+    <div class="header-actions">
+      <a class="nav-search" href="{% unless page.layout == 'home' %}{{ site.baseurl }}/{% endunless %}#news-search" title="글 검색 (⌘ K 또는 Ctrl K)" aria-keyshortcuts="Control+k Meta+k" hidden>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="sr-only">글 검색</span>
+      </a>
       <a class="header-cta" href="{{ site.join_url }}" target="_blank" rel="noopener noreferrer">
         Discord 가입 <span aria-hidden="true">↗</span>
       </a>
@@ -28,17 +29,13 @@
     <details class="mobile-nav">
       <summary aria-label="메뉴"><span></span><span></span><span></span></summary>
       <nav aria-label="모바일 메뉴">
-        <a href="{{ site.baseurl }}/#spirit">스터디 안내</a>
-        <a href="{{ site.baseurl }}/#ai-lab">바이브코딩</a>
-        <a href="{{ site.baseurl }}/#projects">메이커 프로젝트</a>
-        <a href="{{ site.baseurl }}/#news">뉴스/새소식</a>
-        <a href="{{ site.baseurl }}/study/">세미나</a>
-        <a href="{{ site.baseurl }}{% post_url 2026-07-22-member-recruit %}">첫 참여 안내</a>
+        {% include menu.html %}
+        <a href="{{ site.member_guide | relative_url }}">첫 참여 안내</a>
         <a class="mobile-nav__join" href="{{ site.join_url }}" target="_blank" rel="noopener noreferrer">Discord 가입하기 ↗</a>
         <a href="{{ site.discord_member_url }}" target="_blank" rel="noopener noreferrer">기존 회원 서버 열기 ↗</a>
         <a class="mobile-nav__join mobile-nav__join--kakao" href="{{ site.kakao_url }}" target="_blank" rel="noopener noreferrer">카카오톡 오픈채팅 ↗</a>
       </nav>
     </details>
   </div>
+  <div class="reading-progress" aria-hidden="true"></div>
 </header>
-<script src="{{ site.baseurl }}/js/navigation.js" defer></script>

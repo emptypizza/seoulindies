@@ -1,5 +1,13 @@
 .git/
 .sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+vendor/bundle/
+node_modules/
+playwright-report/
+test-results/
+.DS_Store
 _site/
 
 *.swp

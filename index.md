@@ -5,58 +5,47 @@ title: 서울에이전틱코딩스터디
 
 <section class="home-hero" aria-labelledby="hero-title">
   <picture class="home-hero__art" aria-hidden="true">
+    <source srcset="{{ site.baseurl }}/images/seoul-indies-hero.avif" type="image/avif">
     <img src="{{ site.baseurl }}/images/seoul-indies-hero.jpg" alt="" width="1280" height="720" fetchpriority="high">
   </picture>
   <div class="home-hero__wash"></div>
-  <div class="pixel-corner pixel-corner--top" aria-hidden="true"></div>
-  <div class="pixel-corner pixel-corner--bottom" aria-hidden="true"></div>
-
   <div class="home-container home-hero__inner">
     <div class="hero-copy">
-      <p class="eyebrow eyebrow--glow"><span></span> {{ site.meeting_area_en }} · AGENTIC CODING STUDY</p>
+      <p class="eyebrow eyebrow--glow"><span></span> {{ site.meeting_area_en }} · INDIE GAME STUDY</p>
       <h1 id="hero-title">인디게임을,<br><em>에이전트와 같이.</em></h1>
-      <p class="hero-lead">{{ site.description | strip | escape }}</p>
+      <p class="hero-lead">서울 {{ site.meeting_station }}에서 만나는 인디게임 개발 스터디입니다.<br>목표 한 줄을 정하고, 에이전트와 만든 게임을 함께 플레이합니다.</p>
 
       <div class="hero-actions">
         <a class="button button--primary" href="{{ site.join_url }}" target="_blank" rel="noopener noreferrer">
           Discord 가입하기 <span aria-hidden="true">↗</span>
         </a>
         <a class="button button--kakao" href="{{ site.kakao_url }}" target="_blank" rel="noopener noreferrer">카카오톡 오픈채팅 <span aria-hidden="true">↗</span></a>
-        <a class="button button--ghost" href="#ai-lab">스터디 방식 보기 <span aria-hidden="true">↓</span></a>
       </div>
 
       <div class="hero-join">
-        <p><strong>처음 참여하시나요?</strong> 가입 후 Discord <strong>공지 채널</strong>에서 다음 일정을 확인하세요.</p>
-        <a href="{{ site.baseurl }}{% post_url 2026-07-22-member-recruit %}">첫 참여 안내 →</a>
-        <a href="{{ site.discord_member_url }}" target="_blank" rel="noopener noreferrer">기존 회원 서버 열기 ↗</a>
+        <a href="{{ site.member_guide | relative_url }}">첫 참여 안내 <span aria-hidden="true">→</span></a>
+        <a href="{{ site.discord_member_url }}" target="_blank" rel="noopener noreferrer">기존 회원 서버 열기 <span aria-hidden="true">↗</span></a>
+        <a href="#ai-lab">스터디 방식 보기 <span aria-hidden="true">↓</span></a>
       </div>
-
-      <dl class="hero-facts" aria-label="스터디 정보">
-        <div>
-          <dt>FORMAT</dt>
-          <dd>바이브코딩 · <strong>에이전틱 코딩</strong></dd>
-        </div>
-        <div>
-          <dt>WHERE</dt>
-          <dd>서울 {{ site.meeting_station }} · 상세 장소는 신청자에게 안내</dd>
-        </div>
-        <div>
-          <dt>BRING</dt>
-          <dd>노트북 · 에이전트 IDE · 만들고 싶은 게임</dd>
-        </div>
-      </dl>
     </div>
   </div>
 </section>
 
-<div class="signal-strip" aria-label="{{ site.title }} 핵심 활동">
-  <div>
-    <span>VIBE CODING</span><i>✦</i>
-    <span>AGENTIC</span><i>✦</i>
-    <span>INDIE GAMES</span><i>✦</i>
-    <span>{{ site.meeting_area_en }}</span><i>✦</i>
-    <span>PLAY THE BUILD</span>
-  </div>
+<div class="facts-strip">
+  <dl class="hero-facts home-container" aria-label="스터디 정보">
+    <div>
+      <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>모임 장소</dt>
+      <dd>서울 {{ site.meeting_station }} <span>· 상세 장소는 신청자에게 안내</span></dd>
+    </div>
+    <div>
+      <dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5 3 3 6-5"/></svg>다음 일정</dt>
+      <dd>회차별 공지 <span>· Discord 공지 채널과 카카오톡</span></dd>
+    </div>
+    <div>
+      <dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="m8 9 2 2-2 2m5 0h3M2 20h20"/></svg>준비물</dt>
+      <dd>노트북과 에이전트 IDE <span>· 게임 아이디어 한 줄</span></dd>
+    </div>
+  </dl>
 </div>
 
 <section class="section section--spirit" id="spirit" aria-labelledby="spirit-title">
@@ -64,9 +53,9 @@ title: 서울에이전틱코딩스터디
     <div class="section-heading section-heading--split">
       <div>
         <p class="eyebrow">01 · STUDY SPIRIT</p>
-        <h2 id="spirit-title">흐름으로 시작하고,<br><em>빌드로 끝냅니다.</em></h2>
+        <h2 id="spirit-title">한 줄로 시작해<br><em>한 판을 만듭니다.</em></h2>
       </div>
-      <p>{{ site.title }}는 강연을 듣고 명함을 돌리는 자리가 아닙니다. 목표 한 줄을 적고, 에이전트와 구현하고, 플레이되는 화면으로 확인하는 인디게임 에이전틱 코딩 스터디입니다.</p>
+      <p>{{ site.title }}에서는 각자 만들고 싶은 게임을 가져옵니다. 에이전트에게 무엇을 맡겼는지, 직접 조작해 보니 무엇이 달랐는지 함께 살펴봅니다.</p>
     </div>
 
     <div class="spirit-grid">
@@ -74,35 +63,33 @@ title: 서울에이전틱코딩스터디
         <span class="card-index">01</span>
         <div class="pixel-icon" aria-hidden="true">▦</div>
         <h3>한 줄로 시작</h3>
-        <p>거대한 기획서보다 오늘의 실험이 먼저입니다. 이번 자리에 끝낼 가장 작은 목표 한 줄이면 충분합니다.</p>
+        <p>“점프 버튼을 놓으면 더 낮게 뛴다.” 오늘 확인할 수 있는 동작 하나를 적습니다.</p>
       </article>
       <article class="spirit-card spirit-card--violet">
         <span class="card-index">02</span>
         <div class="pixel-icon" aria-hidden="true">◆</div>
-        <h3>에이전트가 같이</h3>
-        <p>에이전트 IDE를 켜고, 시킨 일과 나온 결과를 같이 봅니다. 흐름을 타는 것과 결과를 검증하는 것을 둘 다 연습합니다.</p>
+        <h3>에이전트와 구현</h3>
+        <p>에이전트에게 맡길 범위를 정하고, 수정된 코드와 게임 화면을 함께 확인합니다.</p>
       </article>
       <article class="spirit-card spirit-card--pink">
         <span class="card-index">03</span>
         <div class="pixel-icon" aria-hidden="true">◫</div>
         <h3>빌드로 확인</h3>
-        <p>설명으로 끝내지 않습니다. 움직여 보는 빌드가 나와야 공부가 끝납니다. 보여 주고 싶은 범위만 열어 같이 플레이합니다.</p>
+        <p>공유하고 싶은 장면만 열어 서로 플레이합니다. 손에 느껴지는 차이를 다음 실험으로 가져갑니다.</p>
       </article>
     </div>
   </div>
 </section>
 
 <section class="section section--lab" id="ai-lab" aria-labelledby="lab-title">
+  {% assign issues = site.posts | where_exp: "post", "post.stories" %}
+  {% assign trial_count = 0 %}
+  {% for issue in issues %}{% assign trial_count = trial_count | plus: issue.stories.size %}{% endfor %}
   <div class="home-container">
     <div class="section-heading">
       <p class="eyebrow">02 · VIBE CODING STUDY</p>
-      <h2 id="lab-title">목표 한 줄에서<br><em>플레이되는 빌드까지.</em></h2>
-      <p>정해진 요일과 시각은 없습니다. {{ site.meeting_station }}에 모이면 오늘 만들 것을 정하고, 에이전트와 구현한 뒤 움직여 보는 빌드로 확인합니다.</p>
-    </div>
-
-    <div class="lab-terminal" aria-hidden="true">
-      <span class="lab-terminal__prompt">study</span>
-      <code>goal "플레이되는 한 판" → agent → build</code>
+      <h2 id="lab-title">바이브코딩,<br><em>이렇게 연습합니다.</em></h2>
+      <p>오늘 내 게임에서 확인하고 싶은 동작을 하나 정해 보세요.{% if trial_count > 0 %}<br>첫 주제가 고민이라면 <a class="trial-jump" href="#experiments">특집 실험 {{ trial_count }}개</a> 중 하나를 골라 시작해 보세요.{% endif %}</p>
     </div>
 
     <div class="lab-layout">
@@ -137,28 +124,7 @@ title: 서울에이전틱코딩스터디
         </li>
       </ol>
 
-      <div class="lab-topics" aria-label="스터디에서 다루는 것">
-        <article class="lab-topic">
-          <span>VIBE</span>
-          <h3>흐름으로 시작</h3>
-          <p>목표를 먼저 두고 만들면서 길을 찾습니다. 스펙을 전부 쓴 뒤에야 움직이는 자리를 지향하지 않습니다.</p>
-        </article>
-        <article class="lab-topic">
-          <span>AGENTIC</span>
-          <h3>시킨 일과 결과</h3>
-          <p>에이전트에게 맡긴 범위와 실제로 나온 결과를 나란히 봅니다. 빠른 생성보다 검증이 공부입니다.</p>
-        </article>
-        <article class="lab-topic">
-          <span>INDIE</span>
-          <h3>플레이가 과제</h3>
-          <p>웹 페이지나 메모로 끝내지 않습니다. 인디게임의 조작, 장면, 루프가 움직여야 합니다.</p>
-        </article>
-        <article class="lab-topic">
-          <span>{{ site.meeting_area_en }}</span>
-          <h3>화면을 같이</h3>
-          <p>각자 프로젝트를 가져옵니다. {{ site.meeting_station }}에 모이면 옆 사람의 빌드를 직접 눌러 보고, 막힌 워크플로를 나눕니다.</p>
-        </article>
-      </div>
+      {% include experiments.html issues=issues %}
     </div>
 
     <div class="meetup-note">
@@ -254,60 +220,7 @@ title: 서울에이전틱코딩스터디
   </div>
 </section>
 
-<section class="section section--news" id="news" aria-labelledby="news-title">
-  <div class="home-container">
-    <div class="section-heading">
-      <p class="eyebrow">05 · NEWS</p>
-      <h2 id="news-title">뉴스/새소식</h2>
-    </div>
-
-    {% assign recent_count = 3 %}
-    <div class="post-grid">
-      {% for post in site.posts limit: recent_count %}
-      {% assign is_feature = false %}
-      {% if forloop.first and post.thumbnail %}{% assign is_feature = true %}{% endif %}
-      <article class="post-card{% if is_feature %} post-card--feature{% endif %}">
-        <a href="{{ post.url | prepend: site.baseurl }}" aria-label="{{ post.title | escape }}">
-          {% if is_feature %}
-          <div class="post-card__art">
-            <img src="{{ post.thumbnail | relative_url }}" alt="" width="1120" height="1400" loading="lazy">
-          </div>
-          {% else %}
-          <div class="post-card__cover post-card__cover--{{ forloop.index }}">
-            <span>{% if post.event_status == "ended" %}PAST EVENT{% elsif post.event_status == "upcoming" %}NEXT EVENT{% elsif post.news_label %}{{ post.news_label | escape }}{% else %}DEVLOG {{ forloop.index | prepend: '0' }}{% endif %}</span>
-            <i aria-hidden="true"></i>
-          </div>
-          {% endif %}
-          <div class="post-card__body">
-            {% assign card_date = post.event_date | default: post.date %}
-            {% if is_feature and post.news_label %}<span class="issue-label">{{ post.news_label }}</span>{% endif %}
-            <time datetime="{{ card_date | date_to_xmlschema }}">{{ card_date | date: "%Y.%m.%d" }}</time>
-            <h3>{{ post.title | escape }}</h3>
-            {% if is_feature %}<p>{{ post.description | escape }}</p>{% endif %}
-            <span class="post-card__arrow" aria-hidden="true">↗</span>
-          </div>
-        </a>
-      </article>
-      {% endfor %}
-    </div>
-
-    {% if site.posts.size > recent_count %}
-    <details class="news-archive">
-      <summary>이전 소식</summary>
-      <ul>
-        {% for post in site.posts offset: recent_count %}
-        <li>
-          <a href="{{ post.url | relative_url }}">
-            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
-            <span>{{ post.title | escape }}</span>
-          </a>
-        </li>
-        {% endfor %}
-      </ul>
-    </details>
-    {% endif %}
-  </div>
-</section>
+{% include news.html %}
 
 <section class="final-cta" aria-labelledby="cta-title">
   <div class="final-cta__grid" aria-hidden="true"></div>

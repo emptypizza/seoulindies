@@ -3,16 +3,19 @@
 
   {% include head.html %}
 
-  <body>
+  <body data-layout="{{ page.layout }}">
     <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
 
     {% include header.html %}
 
-    <main class="site-main{% if page.layout == 'home' %} site-main--home{% endif %}" id="main-content">
+    <main class="site-main{% if page.layout == 'home' %} site-main--home{% endif %}" id="main-content" tabindex="-1">
       {{ content }}
     </main>
 
     {% include footer.html %}
+    <p class="sr-only" id="copy-feedback" role="status"></p>
+    <script src="{{ '/js/navigation.js' | relative_url }}?v={{ site.asset_version }}" defer></script>
+    {% if page.layout == 'home' %}<script src="{{ '/js/study.js' | relative_url }}?v={{ site.asset_version }}" defer></script>{% endif %}
   </body>
 
 </html>

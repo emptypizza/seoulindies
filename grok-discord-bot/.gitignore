@@ -3,3 +3,10 @@ venv/
 __pycache__/
 oauth/
 settings.json
+.env.*
+!.env.example
+.venv/
+.settings-*.tmp
+settings.json.tmp
+*.pyc
+.ruff_cache/

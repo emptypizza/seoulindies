@@ -5,6 +5,8 @@ description: "저장 버그 재현부터 대시 잔상 비교까지, 이번 주 
 news_label: "AI · GAME ENGINE NEWS"
 image: /images/news/2026-12-12/cover.png
 thumbnail: /images/news/2026-12-12/gamepad.jpg
+thumbnail_width: 1120
+thumbnail_height: 1400
 stories:
   - id: grok
     topic: Grok 4.8 전망과 4.7의 코드 검토
@@ -124,43 +126,11 @@ stories:
 
 지금 만드는 게임에서 막힌 장면을 하나 떠올려 보세요. 아래 11가지 소식에서 그 장면에 써 볼 방법을 골라 직접 확인해 봅시다.
 
-<div class="issue-opening" id="contents">
-  <a class="issue-cover" href="{{ page.image | relative_url }}" aria-label="12월 12일 특집 표지 원본 보기">
-    <img src="{{ page.image | relative_url }}" alt="게임패드 위에 펼쳐진 숲과 포털, 2026년 12월 12일 특집 표지" width="800" height="1000" fetchpriority="high">
-  </a>
-  <nav class="issue-toc" aria-label="11가지 소식 바로 가기">
-    <h2>실험 골라보기</h2>
-    <ol>
-      {% for story in page.stories %}
-      <li><a href="#{{ story.id }}"><span>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ story.topic | escape }}</a></li>
-      {% endfor %}
-    </ol>
-  </nav>
-</div>
-
-{% assign issue_folder = page.image | split: '/' | pop | join: '/' %}
-{% for story in page.stories %}
-<section class="issue-story" id="{{ story.id }}" aria-labelledby="{{ story.id }}-title">
-  <h2 id="{{ story.id }}-title"><span>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ story.title | escape }}</h2>
-  {% if story.image %}
-  <img src="{{ issue_folder | relative_url }}/{{ story.image }}.jpg" alt="{{ story.alt | escape }}" width="1100" height="462" loading="lazy">
-  {% endif %}
-  {% if story.note %}<p class="issue-forecast"><strong>출시 전망 · 일정 미확인</strong> {{ story.note | escape }}</p>{% endif %}
-  <p>{{ story.text | escape }}</p>
-  <div class="experiment">
-    <h3>{{ story.trial | escape }}</h3>
-    <p>{{ story.action | escape }}</p>
-  </div>
-  <div class="issue-links">
-    <p>출처{% for source in story.sources %} <a href="{{ source[1] | escape }}">{{ source[0] | escape }}</a>{% endfor %}</p>
-    <a href="#contents">목차로 ↑</a>
-  </div>
-</section>
-{% endfor %}
+{% include issue-stories.html %}
 
 <div class="issue-close">
   <h2>다음 모임에 가져갈 한 장면</h2>
   <p>바꾸기 전과 후를 같은 조작으로 녹화해 보세요. 두 영상을 나란히 놓고, 달라진 점 하나와 아직 설명하지 못한 점 하나를 적어 오시면 됩니다.</p>
-  <a href="{{ site.baseurl }}{% post_url 2026-07-22-member-recruit %}">첫 참여 안내 →</a>
+  <a href="{{ site.member_guide | relative_url }}">첫 참여 안내 →</a>
   <a href="{{ site.join_url }}" target="_blank" rel="noopener noreferrer">Discord 가입하기 ↗</a>
 </div>

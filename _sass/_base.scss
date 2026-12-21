@@ -1,13 +1,22 @@
+@font-face {
+  font-family: "Seoul Study Sans";
+  src: url("../fonts/study-sans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --ink-950: #050714;
   --ink-900: #080b1d;
   --ink-850: #0c1028;
   --ink-800: #111633;
   --ink-700: #1b2347;
-  --paper: #f7f4eb;
-  --paper-muted: #bebbd0;
-  --cyan: #36e7f0;
-  --cyan-soft: #9af8f5;
+  --paper: #f7f8fc;
+  --paper-muted: #b8c5da;
+  --gold: #ffd16f;
+  --cyan: #57e1ee;
+  --cyan-soft: #a5f5f9;
   --violet: #8c6cff;
   --pink: #ff5ebc;
   --coral: #ff8b7b;
@@ -16,15 +25,25 @@
   --surface: rgba(17, 22, 51, 0.78);
   --surface-solid: #111633;
   --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
-  --font-sans: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --font-sans: "Seoul Study Sans", "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
   --font-mono: "SFMono-Regular", "SF Mono", "Roboto Mono", Consolas, monospace;
-  --max-width: 1180px;
+  --max-width: 1200px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 html {
@@ -52,7 +71,6 @@ figure {
 }
 
 body {
-  min-width: 320px;
   color: var(--paper);
   background:
     radial-gradient(circle at 18% 12%, rgba(50, 54, 139, 0.17), transparent 34rem),
@@ -62,20 +80,12 @@ body {
   line-height: 1.7;
   letter-spacing: -0.018em;
   word-break: keep-all;
+  overflow-wrap: anywhere;
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
 }
 
-body::before {
-  position: fixed;
-  z-index: 1000;
-  inset: 0;
-  pointer-events: none;
-  content: "";
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
-}
-
+picture,
 img,
 svg {
   display: block;
@@ -141,11 +151,7 @@ ol {
 }
 
 .site-main--home {
-  overflow: hidden;
-}
-
-%vertical-rhythm {
-  margin-bottom: 1rem;
+  overflow: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -4,7 +4,7 @@ title: "게임 개발자를 위한 AI와 게임 엔진 소식 8선"
 description: "원석 세공 예상 판매가 실험부터 점프 입력 재생과 불변 규칙 3줄 고정까지, 이번 주 AI와 게임 소식에서 내 게임에 바로 해 볼 실험을 골라 보세요."
 news_label: "AI · GAME ENGINE NEWS"
 image: /images/news/2026-12-19/cover.png
-thumbnail: /images/news/2026-12-12/gamepad.jpg
+thumbnail: /images/news/2026-12-19/lapidary.jpg
 stories:
   - id: steam-q4
     topic: 한·미·일 Steam 매출과 심연의 세공사
@@ -119,66 +119,11 @@ stories:
 
 지금 만드는 게임에서 확인하고 싶은 장면을 하나 골라 보세요. 아래 8가지 소식에서 오늘 빌드에 바로 붙여 볼 실험을 찾아 직접 확인해 봅시다.
 
-<div class="issue-opening" id="contents">
-  <a class="issue-cover" href="{{ page.image | relative_url }}" aria-label="12월 19일 특집 표지 원본 보기">
-    <img src="{{ page.image | relative_url }}" alt="게임패드 위에 펼쳐진 숲과 포털, 2026년 12월 19일 특집 표지" width="800" height="1000" fetchpriority="high">
-  </a>
-  <nav class="issue-toc" aria-label="8가지 소식 바로 가기">
-    <h2>실험 골라보기</h2>
-    <ol>
-      {% for story in page.stories %}
-      <li><a href="#{{ story.id }}"><span>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ story.topic | escape }}</a></li>
-      {% endfor %}
-    </ol>
-  </nav>
-</div>
-
-{% assign issue_folder = page.image | split: '/' | pop | join: '/' %}
-{% for story in page.stories %}
-<section class="issue-story" id="{{ story.id }}" aria-labelledby="{{ story.id }}-title">
-  <h2 id="{{ story.id }}-title"><span>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ story.title | escape }}</h2>
-  {% if story.image %}
-  <img src="{{ issue_folder | relative_url }}/{{ story.image }}.jpg" alt="{{ story.alt | escape }}" width="1100" height="{{ story.image_height | default: 462 }}" loading="lazy">
-  {% endif %}
-  {% if story.table_rows %}
-  <div class="issue-table-wrap">
-    <table class="issue-table">
-      {% if story.table_caption %}<caption class="sr-only">{{ story.table_caption | escape }}</caption>{% endif %}
-      <thead>
-        <tr>
-          {% for header in story.table_headers %}
-          <th scope="col">{{ header | escape }}</th>
-          {% endfor %}
-        </tr>
-      </thead>
-      <tbody>
-        {% for row in story.table_rows %}
-        <tr>
-          {% for cell in row %}
-          <td>{{ cell | escape }}</td>
-          {% endfor %}
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-  {% endif %}
-  {% if story.note %}<p class="issue-forecast"><strong>출시 전망 · 일정 미확인</strong> {{ story.note | escape }}</p>{% endif %}
-  <p>{{ story.text | escape }}</p>
-  <div class="experiment">
-    <h3>{{ story.trial | escape }}</h3>
-    <p>{{ story.action | escape }}</p>
-  </div>
-  <div class="issue-links">
-    <p>출처{% for source in story.sources %} <a href="{{ source[1] | escape }}">{{ source[0] | escape }}</a>{% endfor %}</p>
-    <a href="#contents">목차로 ↑</a>
-  </div>
-</section>
-{% endfor %}
+{% include issue-stories.html %}
 
 <div class="issue-close">
   <h2>다음 모임에 가져갈 한 장면</h2>
   <p>바꾸기 전과 후를 같은 조건으로 플레이해 보세요. 두 버전의 화면이나 기록을 나란히 놓고, 달라진 반응 하나와 지켜 낸 규칙 하나를 적어 오시면 됩니다.</p>
-  <a href="{{ site.baseurl }}{% post_url 2026-07-22-member-recruit %}">첫 참여 안내 →</a>
+  <a href="{{ site.member_guide | relative_url }}">첫 참여 안내 →</a>
   <a href="{{ site.join_url }}" target="_blank" rel="noopener noreferrer">Discord 가입하기 ↗</a>
 </div>

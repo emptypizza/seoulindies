@@ -3,9 +3,14 @@
 ---
 @charset "utf-8";
 
-@import
-  "base",
-  "layout",
-  "home",
-  "news",
-  "syntax-highlighting";
+{% assign jekyll_major = jekyll.version | split: "." | first %}
+{% if jekyll_major == "3" %}
+// The GitHub Pages Ruby Sass compiler predates modules.
+@import "base", "layout", "home", "news", "syntax-highlighting";
+{% else %}
+@use "base";
+@use "layout";
+@use "home";
+@use "news";
+@use "syntax-highlighting";
+{% endif %}

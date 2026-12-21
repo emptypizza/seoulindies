@@ -1,0 +1,6 @@
+{% assign avif = include.src | replace: '.jpg', '.avif' %}
+{% assign rendition = site.static_files | where: 'path', avif | first %}
+<picture>
+  {% if rendition and avif != include.src %}<source srcset="{{ avif | relative_url }}" type="image/avif">{% endif %}
+  <img src="{{ include.src | relative_url }}" alt="{{ include.alt | default: '' | escape }}" width="{{ include.width | default: 1100 }}" height="{{ include.height | default: 462 }}" loading="lazy" decoding="async">
+</picture>

@@ -1,0 +1,46 @@
+{% if include.issues.size > 0 %}
+{% assign latest = include.issues.first %}
+{% assign example = latest.stories.first %}
+<article class="trial" id="experiments" aria-labelledby="trial-title">
+  <div class="trial-visual">
+    {% assign example_folder = latest.image | split: '/' | pop | join: '/' %}
+    {% assign example_src = latest.thumbnail %}
+    {% if example.image %}{% assign example_src = example_folder | append: '/' | append: example.image | append: '.jpg' %}{% endif %}
+    {% include illustration.html src=example_src %}
+  </div>
+  <div class="trial-body">
+    <div class="trial-heading">
+      <h3 id="trial-title">실험 골라보기</h3>
+      <span data-trial-position aria-hidden="true"></span>
+    </div>
+    <div class="trial-picker">
+      <label for="trial-select" class="sr-only">실험 선택</label>
+      <select id="trial-select" hidden>
+        {% for issue in include.issues %}
+        {% assign folder = issue.image | split: '/' | pop | join: '/' %}
+        <optgroup label="{{ issue.date | date: '%Y.%m.%d' }} · {{ issue.title | escape }}">
+          {% for story in issue.stories %}
+          {% assign trial_src = issue.thumbnail %}
+          {% if story.image %}{% assign trial_src = folder | append: '/' | append: story.image | append: '.jpg' %}{% endif %}
+          {% assign trial_avif = trial_src | replace: '.jpg', '.avif' %}
+          {% assign trial_file = site.static_files | where: 'path', trial_avif | first %}
+          <option value="{{ issue.url | relative_url }}#{{ story.id | escape }}"
+                  data-keywords="{{ story.topic | escape }} {{ story.title | escape }}"
+                  data-image="{{ trial_src | relative_url }}"
+                  {% if trial_file and trial_src != trial_avif %}data-avif="{{ trial_avif | relative_url }}"{% endif %}
+                  data-action="{{ story.action | escape }}">{{ story.trial | escape }}</option>
+          {% endfor %}
+        </optgroup>
+        {% endfor %}
+      </select>
+      <h4 data-trial-title>{{ example.trial | escape }}</h4>
+    </div>
+    <p data-trial-action aria-live="polite">{{ example.action | escape }}</p>
+    <div class="trial-actions">
+      <a data-trial-source href="{{ latest.url | relative_url }}#{{ example.id }}">원문 보기 <span aria-hidden="true">↗</span></a>
+      <button type="button" data-trial-copy hidden>실험 복사</button>
+      <button type="button" data-trial-next hidden>다음 실험 <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</article>
+{% endif %}

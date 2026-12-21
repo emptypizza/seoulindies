@@ -1,6 +1,8 @@
 ---
 layout: post
 title: "바이브 해커톤 — plan vs goal (8/8)"
+description: "같은 시간과 주제에서 /plan과 /goal로 게임을 만들어 본 바이브 해커톤 안내입니다. 이 행사는 종료되었습니다."
+image: /images/banner-dark.png
 event_status: ended
 ---
 

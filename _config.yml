@@ -8,21 +8,38 @@ baseurl: "/seoulindies"
 url: "https://emptypizza.github.io"
 email: plusalpha.top@gmail.com
 github_username: emptypizza
+member_guide: "/2026/07/22/member-recruit.html"
 meeting_station: "홍대입구역"
 meeting_area_en: "HONGDAE"
 join_url: "https://discord.gg/AWsAzjJnT5"
 discord_member_url: "https://discord.com/channels/1254322371511324692"
 kakao_url: "https://open.kakao.com/o/pIxN9iFi"
 social_image: "/images/seoul-indies-hero.jpg"
+asset_version: "20261221"
 
 # Build settings
 markdown: kramdown
 future: true
+timezone: Asia/Seoul
+sass:
+  style: compressed
+  sourcemap: never
+plugins:
+  - jekyll-sitemap
+whitelist:
+  - jekyll-sitemap
 
 exclude:
   [
-    "Gemfile.lock",
-    "Gemfile",
+    "Gemfile*",
+    "package*.json",
+    "playwright.config.*",
+    "node_modules",
+    "vendor",
+    "tests",
+    "scripts",
+    "playwright-report",
+    "test-results",
     "README.md",
     "grok-discord-bot",
     "docs",

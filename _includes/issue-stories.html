@@ -1,0 +1,62 @@
+<div class="issue-opening" id="contents">
+  <a class="issue-cover" href="{{ page.image | relative_url }}" aria-label="{{ page.date | date: '%-m월 %-d일' }} 특집 표지 원본 보기">
+    <picture>
+      {% assign cover_avif = page.image | replace: '.png', '.avif' %}
+      {% assign cover_file = site.static_files | where: 'path', cover_avif | first %}
+      {% if cover_file and cover_avif != page.image %}<source srcset="{{ cover_avif | relative_url }}" type="image/avif">{% endif %}
+      <img src="{{ page.image | relative_url }}" alt="게임패드 위에 펼쳐진 숲과 포털, {{ page.date | date: '%Y년' }} {{ page.date | date: '%-m월 %-d일' }} 특집 표지" width="800" height="1000" fetchpriority="high">
+    </picture>
+  </a>
+  <nav class="issue-toc" aria-label="{{ page.stories | size }}가지 소식 바로 가기">
+    <h2>실험 골라보기</h2>
+    <ol>
+      {% for story in page.stories %}
+      <li><a href="#{{ story.id }}"><span>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ story.topic | escape }}</a></li>
+      {% endfor %}
+    </ol>
+  </nav>
+</div>
+
+{% assign issue_folder = page.image | split: '/' | pop | join: '/' %}
+{% for story in page.stories %}
+<section class="issue-story" id="{{ story.id }}" aria-labelledby="{{ story.id }}-title">
+  <h2 id="{{ story.id }}-title"><span>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ story.title | escape }}</h2>
+  {% if story.image %}
+  {% assign src = issue_folder | append: '/' | append: story.image | append: '.jpg' %}
+  {% include illustration.html src=src alt=story.alt height=story.image_height %}
+  {% endif %}
+  {% if story.table_rows %}
+  <div class="issue-table-wrap" tabindex="0" role="region" aria-label="{{ story.table_caption | escape }}">
+    <table class="issue-table">
+      {% if story.table_caption %}<caption class="sr-only">{{ story.table_caption | escape }}</caption>{% endif %}
+      <thead>
+        <tr>
+          {% for header in story.table_headers %}
+          <th scope="col">{{ header | escape }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in story.table_rows %}
+        <tr>
+          {% for cell in row %}
+          <td>{{ cell | escape }}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+  {% if story.note %}<p class="issue-forecast"><strong>출시 전망 · 일정 미확인</strong> {{ story.note | escape }}</p>{% endif %}
+  <p>{{ story.text | escape }}</p>
+  <div class="experiment">
+    <h3>{{ story.trial | escape }}</h3>
+    <p>{{ story.action | escape }}</p>
+  </div>
+  <div class="issue-links">
+    <p>출처{% for source in story.sources %} <a href="{{ source[1] | escape }}">{{ source[0] | escape }}</a>{% endfor %}</p>
+    <a href="#contents">목차로 ↑</a>
+  </div>
+</section>
+{% endfor %}

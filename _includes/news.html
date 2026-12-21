@@ -1,0 +1,82 @@
+{% assign recent_count = 3 %}
+<section class="section section--news" id="news" aria-labelledby="news-title">
+  <div class="home-container">
+    <div class="section-heading news-heading">
+      <div>
+        <p class="eyebrow">05 · NEWS</p>
+        <h2 id="news-title">뉴스/새소식</h2>
+      </div>
+      <a class="rss-link" href="{{ '/feed.xml' | relative_url }}">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="4" cy="16" r="1.25" fill="currentColor"/><path d="M3 9a8 8 0 0 1 8 8M3 3a14 14 0 0 1 14 14"/></svg>RSS 구독
+      </a>
+    </div>
+
+    <div class="archive-toolbar" data-archive-toolbar hidden>
+      <div class="archive-filters" role="group" aria-label="소식 분류">
+        <button type="button" class="archive-chip" data-filter="all" aria-pressed="true">전체 {{ site.posts.size }}</button>
+        <button type="button" class="archive-chip" data-filter="news" aria-pressed="false">특집 뉴스</button>
+        <button type="button" class="archive-chip" data-filter="essay" aria-pressed="false">에이전틱 워크플로</button>
+        <button type="button" class="archive-chip" data-filter="event" aria-pressed="false">행사 · 안내</button>
+      </div>
+      <label class="archive-search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+        <span class="sr-only">전체 글과 실험 검색</span>
+        <input id="news-search" type="search" placeholder="글 제목, 주제, 실험 검색" data-archive-search maxlength="100" autocomplete="off" enterkeyhint="search">
+      </label>
+    </div>
+
+    <div class="post-grid">
+      {% for post in site.posts limit: recent_count %}
+      {% assign is_feature = false %}
+      {% if forloop.first and post.thumbnail %}{% assign is_feature = true %}{% endif %}
+      <article class="post-card{% if is_feature %} post-card--feature{% endif %}">
+        <a href="{{ post.url | relative_url }}">
+          {% if post.thumbnail %}
+          <div class="{% if is_feature %}post-card__art{% else %}post-card__cover{% endif %}">
+            {% include illustration.html src=post.thumbnail width=post.thumbnail_width height=post.thumbnail_height %}
+          </div>
+          {% endif %}
+          <div class="post-card__body">
+            {% assign card_date = post.event_date | default: post.date %}
+            <span class="issue-label">{% if post.event_status == "ended" %}종료된 행사{% elsif post.event_status == "upcoming" %}다음 행사{% elsif post.news_label %}{{ post.news_label | escape }}{% else %}WORKFLOW{% endif %}</span>
+            <time datetime="{{ card_date | date_to_xmlschema }}">{{ card_date | date: "%Y.%m.%d" }}</time>
+            <h3>{{ post.title | escape }}</h3>
+            {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
+            <span class="post-card__arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="archive-status" hidden>
+      <p role="status" data-result-count></p>
+      <button type="button" data-filter-reset>조건 초기화 <span aria-hidden="true">×</span></button>
+    </div>
+    <details class="news-archive"{% if site.posts.size <= recent_count %} hidden{% endif %}>
+      <summary><span>이전 소식 · 아카이브</span><small>{{ site.posts.size | minus: recent_count | at_least: 0 }}편</small></summary>
+      <ul data-archive-list>
+        {% for post in site.posts %}
+        {% assign kind = "essay" %}
+        {% assign badge = "워크플로" %}
+        {% if post.news_label %}
+          {% assign kind = "news" %}
+          {% assign badge = "특집 뉴스" %}
+        {% elsif post.event_status or post.url == site.member_guide %}
+          {% assign kind = "event" %}
+          {% assign badge = "참여 안내" %}
+          {% if post.event_status == "ended" %}{% assign badge = "종료된 행사" %}{% elsif post.event_status == "upcoming" %}{% assign badge = "다음 행사" %}{% endif %}
+        {% endif %}
+        <li data-kind="{{ kind }}" data-search="{{ post.description | escape }} {{ post.author | escape }} {{ post.tags | join: ' ' | escape }}"{% if forloop.index <= recent_count %} data-recent hidden{% endif %}>
+          <a class="archive-row" href="{{ post.url | relative_url }}">
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+            <em class="archive-badge archive-badge--{{ kind }}">{{ badge }}</em>
+            <span>{{ post.title | escape }}</span>
+          </a>
+          {% if post.stories %}<div class="story-results"></div>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </details>
+  </div>
+</section>
