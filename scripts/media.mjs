@@ -5,7 +5,9 @@ import sharp from 'sharp';
 
 const seal = sharp('images/study-seal.png');
 await seal.clone().resize(48).png({ compressionLevel: 9 }).toFile('images/study-seal-48.png');
-await seal.clone().resize(192).png({ compressionLevel: 9 }).toFile('images/study-seal-192.png');
+await seal.clone().resize(192).png({
+  palette: true, colours: 256, effort: 10, compressionLevel: 9, dither: 0.8,
+}).toFile('images/study-seal-192.png');
 await seal.clone().resize(128).webp({ quality: 92 }).toFile('images/study-seal-128.webp');
 
 // Use an ordinary single-image AVIF. Some browsers cannot decode HEIF image grids.

@@ -15,7 +15,7 @@ join_url: "https://discord.gg/AWsAzjJnT5"
 discord_member_url: "https://discord.com/channels/1254322371511324692"
 kakao_url: "https://open.kakao.com/o/pIxN9iFi"
 social_image: "/images/seoul-indies-hero.jpg"
-asset_version: "20261221"
+asset_version: "20261221.2"
 
 # Build settings
 markdown: kramdown
@@ -32,6 +32,8 @@ whitelist:
 exclude:
   [
     "Gemfile*",
+    "gems.rb",
+    "gems.locked",
     "package*.json",
     "playwright.config.*",
     "node_modules",

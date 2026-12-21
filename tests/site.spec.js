@@ -138,6 +138,7 @@ test('small phones show the whole selected experiment, image and usable filters'
   await page.locator('.trial-jump').click();
   await expect(page.locator('#experiments')).toBeInViewport();
   const select = page.locator('#trial-select');
+  await expect(select).toBeVisible();
   const options = await select.locator('option').evaluateAll(all => all.map(o => ({
     value: o.value, title: o.textContent, image: o.dataset.image, avif: o.dataset.avif,
   })));
@@ -146,11 +147,12 @@ test('small phones show the whole selected experiment, image and usable filters'
     const visible = await page.locator('[data-trial-title]').evaluate(el =>
       el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight);
     expect(visible, option.title).toBe(true);
-    const image = await page.locator('.trial-visual img').evaluate(async img => {
-      await img.decode();
-      return new URL(img.currentSrc).pathname;
-    });
-    expect([option.avif, option.image]).toContain(image);
+    const img = page.locator('.trial-visual img');
+    await expect.poll(() => img.evaluate((el, paths) =>
+      el.complete && el.naturalWidth > 0 && paths.includes(new URL(el.currentSrc).pathname),
+      [option.avif, option.image]), { message: option.title }).toBe(true);
+    await img.evaluate(el => el.decode());
+    await expect(page.locator('.trial-visual')).not.toHaveAttribute('aria-busy');
   }
   const rows = await page.locator('.archive-chip').evaluateAll(chips =>
     chips.map(el => Math.round(el.getBoundingClientRect().top)));
@@ -161,6 +163,39 @@ test('small phones show the whole selected experiment, image and usable filters'
   const date = await page.locator('.post-meta').boundingBox();
   const share = await page.locator('.share-copy-btn').boundingBox();
   expect(Math.abs(date.y + date.height / 2 - share.y - share.height / 2)).toBeLessThan(2);
+});
+
+test('a delayed AVIF can fail without losing the chosen experiment or its JPEG', async ({ page }) => {
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  await page.route('**/skydive.avif', async route => {
+    await gate;
+    await route.abort();
+  });
+  await page.goto('./#experiments');
+  const picture = page.locator('.trial-visual');
+  const image = picture.locator('img');
+  await image.evaluate(img => img.decode());
+  const target = await page.locator('#trial-select option[value$="#skydive"]').evaluate(option => ({
+    url: option.value, action: option.dataset.action, jpg: option.dataset.image,
+  }));
+  try {
+    const pending = page.waitForRequest('**/skydive.avif', { timeout: 8000 });
+    await page.locator('#trial-select').selectOption(target.url);
+    await pending;
+    await expect(picture).toHaveAttribute('aria-busy', 'true');
+    await expect(page.locator('[data-trial-action]')).toHaveText(target.action);
+    await expect(page.locator('[data-trial-source]')).toHaveAttribute('href', target.url);
+  } finally {
+    release();
+  }
+  await expect(picture).not.toHaveAttribute('aria-busy');
+  await image.evaluate(img => img.decode());
+  expect(await image.evaluate(img => new URL(img.currentSrc).pathname)).toBe(target.jpg);
+  await page.locator('[data-trial-next]').click();
+  await expect(picture).not.toHaveAttribute('aria-busy');
+  await image.evaluate(img => img.decode());
+  expect(await image.evaluate(img => new URL(img.currentSrc).pathname)).toMatch(/beaverrocks\.avif$/);
 });
 
 test('copy denial gives a keyboard-accessible manual fallback', async ({ page }) => {

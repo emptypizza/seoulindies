@@ -15,7 +15,7 @@
 
 ## 로컬에서 실행하기
 
-2026년 12월 21일에 Ruby 4.0.10과 Bundler 4.1.0으로 확인했습니다. 로컬 개발에는 [Jekyll 4.4.1](https://rubygems.org/gems/jekyll/versions/4.4.1)과 Dart Sass를 사용합니다. 아래 명령은 저장소 루트에서 실행합니다.
+2026년 12월 21일에 Ruby 4.0.10과 Bundler 4.1.0으로 확인했습니다. 로컬 개발에는 [Jekyll 4.4.1](https://rubygems.org/gems/jekyll/versions/4.4.1)과 Dart Sass를 사용합니다. GitHub Pages의 배포용 Gemfile 검사와 개발 환경을 분리하기 위해 Bundler가 기본으로 인식하는 `gems.rb`와 `gems.locked`에 개발 의존성을 기록합니다. 아래 명령은 저장소 루트에서 실행합니다.
 
 ```sh
 bundle config set --local path vendor/bundle

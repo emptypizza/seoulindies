@@ -11,7 +11,7 @@ module.exports = defineConfig({
     name: browserName, use: { browserName },
   })),
   webServer: process.env.SITE_URL ? undefined : {
-    command: 'npm run build && python3 -m http.server 41972 --bind 127.0.0.1 --directory _site',
+    command: 'npm run build && python3 scripts/serve_tests.py 41972',
     url: baseURL,
     stderr: 'ignore',
   },

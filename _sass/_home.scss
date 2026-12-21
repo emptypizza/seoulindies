@@ -597,6 +597,14 @@
   object-fit: cover;
 }
 
+.trial-visual img {
+  transition: opacity 140ms ease;
+}
+
+.trial-visual[aria-busy] img {
+  opacity: 0.18;
+}
+
 .trial-body {
   padding: clamp(20px, 2.4vw, 30px);
 }

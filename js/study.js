@@ -2,15 +2,32 @@
   const select = document.querySelector('#trial-select');
   const trials = select ? [...select.options] : [];
   if (trials.length) {
-    const art = document.querySelector('.trial-visual img');
-    const source = document.querySelector('.trial-visual source');
+    const visual = document.querySelector('.trial-visual');
+    const art = visual.querySelector('img');
+    const source = visual.querySelector('source');
     const next = document.querySelector('[data-trial-next]');
     const title = document.querySelector('[data-trial-title]');
+    // A browser can keep displaying the last decoded picture during a new request.
+    art.addEventListener('load', () => {
+      if (art.complete) visual.removeAttribute('aria-busy');
+    });
+    art.addEventListener('error', () => {
+      if (!art.complete) return;
+      if (source?.srcset && art.currentSrc !== art.src) {
+        source.removeAttribute('srcset');
+        return;
+      }
+      visual.removeAttribute('aria-busy');
+    });
     const renderTrial = () => {
       const trial = trials[select.selectedIndex];
       title.textContent = trial.textContent;
-      if (source) source.srcset = trial.dataset.avif || '';
-      if (art.getAttribute('src') !== trial.dataset.image) art.src = trial.dataset.image;
+      if (art.getAttribute('src') !== trial.dataset.image) {
+        visual.setAttribute('aria-busy', 'true');
+        art.loading = 'eager';
+        if (source) source.srcset = trial.dataset.avif || '';
+        art.src = trial.dataset.image;
+      }
       document.querySelector('[data-trial-action]').textContent = trial.dataset.action;
       document.querySelector('[data-trial-source]').href = trial.value;
       document.querySelector('[data-trial-position]').textContent =
