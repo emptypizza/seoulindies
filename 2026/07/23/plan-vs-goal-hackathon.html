@@ -41,8 +41,11 @@
   if (Object.hasOwn(data.sections, anchor)) return data.sections[anchor]
   return q ? data.groups.news : data.path
 }
-    const target = chooseTarget({"path":"8-8-plan-vs-goal-443b336f2b7b8144bc5ded38b8fe51ad","anchors":{}}, location.hash, location.search)
-    location.replace('https://fair-scabiosa-e76.notion.site/' + target)
+    const routes = {"path":"8-8-plan-vs-goal-443b336f2b7b8144bc5ded38b8fe51ad","anchors":{},"mobile":{}}
+    const target = chooseTarget(routes, location.hash, location.search)
+    const narrow = typeof matchMedia === 'function' && matchMedia('(max-width: 600px)').matches
+    const path = narrow && Object.hasOwn(routes.mobile, target) ? routes.mobile[target] : target
+    location.replace('https://fair-scabiosa-e76.notion.site/' + path)
   })()
 </script>
 <style>

@@ -41,8 +41,11 @@
   if (Object.hasOwn(data.sections, anchor)) return data.sections[anchor]
   return q ? data.groups.news : data.path
 }
-    const target = chooseTarget({"path":"12-19-AI-8-443b336f2b7b81bd9f1ffdaae83f6263","anchors":{"steam-q4":"12-19-AI-8-443b336f2b7b81bd9f1ffdaae83f6263?pvs=25#443b336f2b7b81418083d5114b4c0d7e","agents":"12-19-AI-8-443b336f2b7b81bd9f1ffdaae83f6263?pvs=25#443b336f2b7b8198b26fd98738be2b7a","skydive":"12-19-AI-8-443b336f2b7b81bd9f1ffdaae83f6263?pvs=25#443b336f2b7b800b951ec643c485d9fd","beaverrocks":"12-19-AI-8-443b336f2b7b81bd9f1ffdaae83f6263?pvs=25#443b336f2b7b81f8a0b2f67c39528f03","engine-tools":"12-19-AI-8-443b336f2b7b81bd9f1ffdaae83f6263?pvs=25#443b336f2b7b811faea8c19b4a8d068a","bluehole-seed":"12-19-AI-8-443b336f2b7b81bd9f1ffdaae83f6263?pvs=25#443b336f2b7b810fbab1f57961a8d23b","gamersheet":"12-19-AI-8-443b336f2b7b81bd9f1ffdaae83f6263?pvs=25#443b336f2b7b8144993ae9524ee10ac1","slotbound":"12-19-AI-8-443b336f2b7b81bd9f1ffdaae83f6263?pvs=25#443b336f2b7b81769700dc6b4cbab843","contents":"03-443b336f2b7b81bfbb55e90c88060889"}}, location.hash, location.search)
-    location.replace('https://fair-scabiosa-e76.notion.site/' + target)
+    const routes = {"path":"12-19-AI-8-443b336f2b7b81bd9f1ffdaae83f6263","anchors":{"steam-q4":"12-19-AI-8-443b336f2b7b81bd9f1ffdaae83f6263?pvs=25#443b336f2b7b81418083d5114b4c0d7e","agents":"12-19-AI-8-443b336f2b7b81bd9f1ffdaae83f6263?pvs=25#443b336f2b7b8198b26fd98738be2b7a","skydive":"12-19-AI-8-443b336f2b7b81bd9f1ffdaae83f6263?pvs=25#443b336f2b7b800b951ec643c485d9fd","beaverrocks":"12-19-AI-8-443b336f2b7b81bd9f1ffdaae83f6263?pvs=25#443b336f2b7b81f8a0b2f67c39528f03","engine-tools":"12-19-AI-8-443b336f2b7b81bd9f1ffdaae83f6263?pvs=25#443b336f2b7b811faea8c19b4a8d068a","bluehole-seed":"12-19-AI-8-443b336f2b7b81bd9f1ffdaae83f6263?pvs=25#443b336f2b7b810fbab1f57961a8d23b","gamersheet":"12-19-AI-8-443b336f2b7b81bd9f1ffdaae83f6263?pvs=25#443b336f2b7b8144993ae9524ee10ac1","slotbound":"12-19-AI-8-443b336f2b7b81bd9f1ffdaae83f6263?pvs=25#443b336f2b7b81769700dc6b4cbab843","contents":"03-443b336f2b7b81bfbb55e90c88060889"},"mobile":{"12-19-AI-8-443b336f2b7b81bd9f1ffdaae83f6263?pvs=25#443b336f2b7b810fbab1f57961a8d23b":"12-19-AI-8-443b336f2b7b81bd9f1ffdaae83f6263?pvs=25#443b336f2b7b8193913af7e6d054a502"}}
+    const target = chooseTarget(routes, location.hash, location.search)
+    const narrow = typeof matchMedia === 'function' && matchMedia('(max-width: 600px)').matches
+    const path = narrow && Object.hasOwn(routes.mobile, target) ? routes.mobile[target] : target
+    location.replace('https://fair-scabiosa-e76.notion.site/' + path)
   })()
 </script>
 <style>
