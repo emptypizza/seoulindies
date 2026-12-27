@@ -3,6 +3,8 @@
   "private": true,
   "scripts": {
     "build": "bundle exec jekyll build --safe --trace --destination _site/seoulindies",
+    "build:redirects": "node scripts/notion-pages.mjs",
+    "test:redirects": "node --test scripts/notion-pages.test.mjs",
     "test": "playwright test",
     "media": "node scripts/media.mjs"
   },

@@ -1,0 +1,205 @@
+{
+  "home": "443b336f2b7b809bbb64ed360dc0f959",
+  "guide": "01-443b336f2b7b81eea4ebc572f691e07f",
+  "projects": "02-443b336f2b7b8158a637fd00d1b1dcd2",
+  "news": "03-443b336f2b7b81bfbb55e90c88060889",
+  "notes": "04-443b336f2b7b810292c7d7314169d2f1",
+  "events": "05-443b336f2b7b81a7a197f67ec7d9b459",
+  "directory": "443b336f2b7b806b95cce8e8996354f7?v=188c95e32f5840779029c3b85d98823d",
+  "posts": {
+    "/2026/07/22/member-recruit.html": {
+      "title": "01 · 처음 오시는 분께",
+      "page": "01-443b336f2b7b81eea4ebc572f691e07f",
+      "group": "event",
+      "search": "2026.07.22 서울에이전틱코딩스터디 — 참여 안내"
+    },
+    "/2026/07/23/plan-vs-goal-hackathon.html": {
+      "title": "8월 8일 · 바이브 해커톤 · plan vs goal",
+      "page": "8-8-plan-vs-goal-443b336f2b7b8144bc5ded38b8fe51ad",
+      "group": "event",
+      "search": "2026.07.23 바이브 해커톤 — plan vs goal (8/8)"
+    },
+    "/2026/09/03/ai-coding-model-workflow.html": {
+      "title": "09.03 · AI 코딩 모델과 워크플로",
+      "page": "09-03-AI-443b336f2b7b817bbc62d89cb99ae8ac",
+      "group": "essay",
+      "search": "2026.09.03"
+    },
+    "/2026/09/09/watching-gpt-astra.html": {
+      "title": "09.09 · GPT Astra를 보고 남은 것",
+      "page": "09-09-GPT-Astra-443b336f2b7b817a883ae85dc9155dbe",
+      "group": "essay",
+      "search": "2026.09.09"
+    },
+    "/2026/10/08/after-vibe-coding.html": {
+      "title": "10.08 · 바이브 코딩 다음에 남는 것",
+      "page": "10-08-443b336f2b7b8166ba9ee7bec6d66b94",
+      "group": "essay",
+      "search": "2026.10.08"
+    },
+    "/2026/10/09/ai-does-not-find-fun.html": {
+      "title": "10.09 · AI는 재미를 찾아 주지 않는다",
+      "page": "10-09-AI-443b336f2b7b81ca96cfcc5ae81c5902",
+      "group": "essay",
+      "search": "2026.10.09"
+    },
+    "/2026/10/10/plan-vs-goal-hackathon.html": {
+      "title": "10월 25일 · 창작 주권과 에이전틱 코딩",
+      "page": "10-25-443b336f2b7b81c580b6c1f15799342b",
+      "group": "event",
+      "search": "2026.10.24 「AI Slop인 바이브 코딩이 아닙니다. 에이전틱 코딩이란 무엇입니까?」"
+    },
+    "/2026/10/12/one-bot-one-purpose.html": {
+      "title": "10.12 · 목적 하나에 봇 하나",
+      "page": "10-12-443b336f2b7b81c4b027f2d177819e4f",
+      "group": "essay",
+      "search": "2026.10.12"
+    },
+    "/2026/10/27/five-things-starting-vibe.html": {
+      "title": "10.27 · 바이브 코딩을 처음 시작할 때 중요한 다섯 가지",
+      "page": "10-27-443b336f2b7b8134abf4d3b15a95b8aa",
+      "group": "essay",
+      "search": "2026.10.27 섯지의모험"
+    },
+    "/2026/11/05/how-to-study-agentic-coding.html": {
+      "title": "11.05 · 에이전틱 코딩은 어떻게 공부하는가",
+      "page": "11-05-443b336f2b7b8184b082f227a6b7f484",
+      "group": "essay",
+      "search": "2026.11.05"
+    },
+    "/2026/12/12/ai-game-engine-news.html": {
+      "title": "12.12 · AI와 게임 엔진 소식 11선",
+      "page": "12-12-AI-11-443b336f2b7b81de8034ed818933837e",
+      "trials": {
+        "grok": {
+          "title": "보상 상자를 두 번 열어 보기",
+          "block": "443b336f2b7b81ff9f6dc3b609a28644",
+          "mobileBlock": "443b336f2b7b819aaf34ff0125465180",
+          "topic": "Grok 4.8 전망과 4.7의 코드 검토",
+          "aliases": "그록"
+        },
+        "codex": {
+          "title": "같은 세이브 파일로 두 수정안 비교하기",
+          "block": "443b336f2b7b817ca5aecc6cf945d8ad",
+          "mobileBlock": "443b336f2b7b81598490d6b3979b544f",
+          "topic": "Codex CLI의 기본 모델 변경",
+          "aliases": "코덱스"
+        },
+        "astra": {
+          "title": "보상 장면 20초를 로그와 대조하기",
+          "block": "443b336f2b7b8110abb4d0a46fdb3dd8",
+          "topic": "GPT-6.3 Astra의 영상과 소리 분석",
+          "aliases": "아스트라"
+        },
+        "claude": {
+          "title": "코드 검토는 한 번만 실행됐을까?",
+          "block": "443b336f2b7b81c9bed2c387b29f325e",
+          "topic": "Claude Code의 중단된 작업 재개",
+          "aliases": "클로드"
+        },
+        "hermes": {
+          "title": "오류 로그만 보고 같은 버그를 찾을 수 있을까?",
+          "block": "443b336f2b7b8115a181fd818e4e2db4",
+          "topic": "Hermes Agent에서 쓰는 Gemini 4",
+          "aliases": "헤르메스 제미나이"
+        },
+        "banana": {
+          "title": "인벤토리 크기에서 물약 세 종류 구별하기",
+          "block": "443b336f2b7b81bb9eb8f003264a5b8b",
+          "topic": "Nano Banana 3의 부분 편집",
+          "aliases": "나노바나나"
+        },
+        "wild-jam": {
+          "title": "게임과 소개 페이지를 따로 점검하기",
+          "block": "443b336f2b7b8174992bd76612060daa",
+          "topic": "Godot Wild Jam 100회 참가 규칙",
+          "aliases": "고도 고닷 게임잼"
+        },
+        "unreal": {
+          "title": "문턱 높이와 진입 각도를 나눠 시험하기",
+          "block": "443b336f2b7b81498682f6d0e01b14e3",
+          "topic": "Unreal Engine 5.9의 코딩 에이전트",
+          "aliases": "언리얼 엔진"
+        },
+        "trails": {
+          "title": "두 번째 대시가 보이는 길이 찾기",
+          "block": "443b336f2b7b81f5bea0d960463f9f77",
+          "topic": "Godot 4.8의 이동 궤적",
+          "aliases": "고도 고닷 트레일"
+        },
+        "ui-sounds": {
+          "title": "소리만 듣고 어떤 조작을 했는지 알아맞히기",
+          "block": "443b336f2b7b818ca988fae91fa9c47c",
+          "topic": "Godot 4.8의 UI 효과음",
+          "aliases": "고도 고닷 사운드"
+        },
+        "unity": {
+          "title": "예전 세이브를 불러오고 한 번 더 저장하기",
+          "block": "443b336f2b7b81c78a6dea21ddd5d1aa",
+          "mobileBlock": "443b336f2b7b81e3bfe1ed6470b771b1",
+          "topic": "Unity 6.7 LTS와 저장 파일 호환성",
+          "aliases": "유니티 세이브"
+        }
+      },
+      "group": "news",
+      "search": "2026.12.12 게임 개발자를 위한 AI와 게임 엔진 소식 11선"
+    },
+    "/2026/12/19/ai-game-engine-news.html": {
+      "title": "12.19 · AI와 게임 엔진 소식 8선",
+      "page": "12-19-AI-8-443b336f2b7b81bd9f1ffdaae83f6263",
+      "trials": {
+        "steam-q4": {
+          "title": "원석을 깎는 동안 예상 판매가가 보인다면?",
+          "block": "443b336f2b7b81418083d5114b4c0d7e",
+          "topic": "한·미·일 Steam 매출과 심연의 세공사",
+          "aliases": "스팀"
+        },
+        "agents": {
+          "title": "다음 모임 준비를 어디까지 맡길까요?",
+          "block": "443b336f2b7b8198b26fd98738be2b7a",
+          "topic": "한국에서 쓰는 AI 에이전트 8종 비교",
+          "aliases": "인공지능 비교표"
+        },
+        "skydive": {
+          "title": "Unity에서 카메라 배경색 설정 위치부터 찾기",
+          "block": "443b336f2b7b800b951ec643c485d9fd",
+          "topic": "Mac에서 화면을 짚어 주는 ChatGPT Skydive",
+          "aliases": "스카이다이브 유니티"
+        },
+        "beaverrocks": {
+          "title": "처음 보는 인디게임의 첫 1분 관찰하기",
+          "block": "443b336f2b7b81f8a0b2f67c39528f03",
+          "topic": "이번 주말 비버롹스 2026 현장과 온라인 전시",
+          "aliases": "첫인상"
+        },
+        "engine-tools": {
+          "title": "같은 점프 입력을 재생해 버그 수정 확인하기",
+          "block": "443b336f2b7b811faea8c19b4a8d068a",
+          "topic": "Unity Pipeline 베타와 Godot 4.8·MCP 도구",
+          "aliases": "유니티 고도 고닷"
+        },
+        "bluehole-seed": {
+          "title": "기획서 없이 15분 프로토타입 만들고 교차 검증하기",
+          "block": "443b336f2b7b810fbab1f57961a8d23b",
+          "mobileBlock": "443b336f2b7b8193913af7e6d054a502",
+          "topic": "블루홀 시드팀의 기획서 없는 에이전트 제작",
+          "aliases": "블루홀"
+        },
+        "gamersheet": {
+          "title": "AI가 못 만드는 상업적 차별화 포인트 한 줄 적기",
+          "block": "443b336f2b7b8144993ae9524ee10ac1",
+          "topic": "AI 제작 게임 106개 주간 분석 리포트",
+          "aliases": "게임시트"
+        },
+        "slotbound": {
+          "title": "핵심 불변 규칙 3줄을 프롬프트에 먼저 고정하기",
+          "block": "443b336f2b7b81769700dc6b4cbab843",
+          "topic": "바이브코딩 6일 만에 20만 장 판 Slotbound",
+          "aliases": "슬롯바운드"
+        }
+      },
+      "group": "news",
+      "search": "2026.12.19 게임 개발자를 위한 AI와 게임 엔진 소식 8선"
+    }
+  }
+}
