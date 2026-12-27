@@ -1,17 +1,17 @@
 # 서울에이전틱코딩스터디
 
-[**공식 노션 열기**](https://fair-scabiosa-e76.notion.site/443b336f2b7b809bbb64ed360dc0f959)
+[**공식 노션 열기**](https://seoulindies.notion.site/443b336f2b7b809bbb64ed360dc0f959)
 
 홍대입구역에서 인디게임을 만드는 사람들이 모입니다. 한 줄 목표를 정하고 에이전트와 함께 만든 장면을 서로 플레이합니다. Discord에서 사용하는 이름은 **서울바이브코딩스터디(인디게임)**입니다.
 
 | 찾는 내용 | 공식 노션 |
 | --- | --- |
-| 자료 33건을 제목·주제·기고자로 검색 | [글과 실험 찾기](https://fair-scabiosa-e76.notion.site/443b336f2b7b806b95cce8e8996354f7?v=188c95e32f5840779029c3b85d98823d) |
-| 모임 방식, 준비물과 신청 | [처음 오시는 분께](https://fair-scabiosa-e76.notion.site/01-443b336f2b7b81eea4ebc572f691e07f) |
-| 회원이 만드는 인디게임 | [만들고 있는 게임들](https://fair-scabiosa-e76.notion.site/02-443b336f2b7b8158a637fd00d1b1dcd2) |
-| AI·게임 엔진 소식과 실험 19개 | [뉴스 특집과 실험 목차](https://fair-scabiosa-e76.notion.site/03-443b336f2b7b81bfbb55e90c88060889) |
-| 제작 방법과 경험담 | [개발 노트](https://fair-scabiosa-e76.notion.site/04-443b336f2b7b810292c7d7314169d2f1) |
-| 종료된 행사 | [지난 모임과 해커톤](https://fair-scabiosa-e76.notion.site/05-443b336f2b7b81a7a197f67ec7d9b459) |
+| 자료 33건을 제목·주제·기고자로 검색 | [글과 실험 찾기](https://seoulindies.notion.site/443b336f2b7b806b95cce8e8996354f7?v=188c95e32f5840779029c3b85d98823d) |
+| 모임 방식, 준비물과 신청 | [처음 오시는 분께](https://seoulindies.notion.site/01-443b336f2b7b81eea4ebc572f691e07f) |
+| 회원이 만드는 인디게임 | [만들고 있는 게임들](https://seoulindies.notion.site/02-443b336f2b7b8158a637fd00d1b1dcd2) |
+| AI·게임 엔진 소식과 실험 19개 | [뉴스 특집과 실험 목차](https://seoulindies.notion.site/03-443b336f2b7b81bfbb55e90c88060889) |
+| 제작 방법과 경험담 | [개발 노트](https://seoulindies.notion.site/04-443b336f2b7b810292c7d7314169d2f1) |
+| 종료된 행사 | [지난 모임과 해커톤](https://seoulindies.notion.site/05-443b336f2b7b81a7a197f67ec7d9b459) |
 
 [Discord 가입](https://discord.gg/AWsAzjJnT5) · [기존 회원 접속](https://discord.com/channels/1254322371511324692) · [카카오톡 문의](https://open.kakao.com/o/pIxN9iFi)
 
@@ -22,7 +22,7 @@
 2026년 12월 27일부터 새 글과 수정은 공식 노션에서 관리합니다. [기존 홈페이지](https://emptypizza.github.io/seoulindies/)는 저장된 주소를 연결합니다. 게시물 12개의 원래 경로와 특집의 실험 19개를 유지했습니다. [세미나](https://emptypizza.github.io/seoulindies/study/)는 개발 노트로 이어집니다.
 
 - [점프 입력 재생](https://emptypizza.github.io/seoulindies/2026/12/19/ai-game-engine-news.html#engine-tools)처럼 실험 이름이 주소에 들어 있으면 해당 특집 본문으로 이동합니다. 자동 이동이 어려운 환경에서는 안내 화면의 링크를 눌러 주세요.
-- [저장한 검색](https://emptypizza.github.io/seoulindies/?kind=news&q=점프#news)은 글 제목, 날짜, 저자, 실험 이름과 주제에서 하나로 좁혀지면 해당 글이나 실험으로 연결합니다. 같은 분류에서 여러 건이 일치하면 해당 목차를 엽니다. 여러 분류가 일치하거나 결과를 좁힐 수 없으면 [검색표](https://fair-scabiosa-e76.notion.site/443b336f2b7b806b95cce8e8996354f7?v=188c95e32f5840779029c3b85d98823d)에서 돋보기를 누르고 검색한 뒤 **바로가기**에서 원문을 열 수 있습니다. 이전 사이트의 검색 화면과 필터 상태는 유지되지 않습니다. 입력한 검색어는 새 주소에 전달하지 않습니다.
+- [저장한 검색](https://emptypizza.github.io/seoulindies/?kind=news&q=점프#news)은 글 제목, 날짜, 저자, 실험 이름과 주제에서 하나로 좁혀지면 해당 글이나 실험으로 연결합니다. 같은 분류에서 여러 건이 일치하면 해당 목차를 엽니다. 여러 분류가 일치하거나 결과를 좁힐 수 없으면 [검색표](https://seoulindies.notion.site/443b336f2b7b806b95cce8e8996354f7?v=188c95e32f5840779029c3b85d98823d)에서 돋보기를 누르고 검색한 뒤 **바로가기**에서 원문을 열 수 있습니다. 이전 사이트의 검색 화면과 필터 상태는 유지되지 않습니다. 입력한 검색어는 새 주소에 전달하지 않습니다.
 - [RSS](https://emptypizza.github.io/seoulindies/feed.xml)는 이전 안내로 갱신을 마쳤습니다.
 
 ## 주소 변경 및 복구

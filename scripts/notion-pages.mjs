@@ -5,7 +5,7 @@ import {dirname, join, resolve} from 'node:path'
 import {fileURLToPath, pathToFileURL} from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-export const site = 'https://fair-scabiosa-e76.notion.site/'
+export const site = 'https://seoulindies.notion.site/'
 export const oldSite = 'https://emptypizza.github.io/seoulindies/'
 export const catalog = JSON.parse(await readFile(join(root, 'docs/notion-links.json'), 'utf8'))
 const name = '서울에이전틱코딩스터디'
