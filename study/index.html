@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>세미나와 개발 노트 · 서울에이전틱코딩스터디 · 노션 이전 안내</title>
+<meta name="robots" content="noindex, follow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#081a30">
+<link rel="canonical" href="https://fair-scabiosa-e76.notion.site/04-443b336f2b7b810292c7d7314169d2f1">
+<link rel="icon" href="/seoulindies/images/study-seal-48.png">
+<link rel="alternate" type="application/rss+xml" href="https://emptypizza.github.io/seoulindies/feed.xml">
+<meta property="og:title" content="세미나와 개발 노트 · 서울에이전틱코딩스터디">
+<meta property="og:description" content="서울에이전틱코딩스터디의 새 공식 노션에서 계속 읽어보세요.">
+<meta property="og:image" content="https://emptypizza.github.io/seoulindies/images/seoul-indies-hero.jpg">
+<meta property="og:url" content="https://fair-scabiosa-e76.notion.site/04-443b336f2b7b810292c7d7314169d2f1">
+<script>
+  (() => {
+    function chooseTarget(data, hash, search) {
+  let anchor = hash.slice(1)
+  try { anchor = decodeURIComponent(anchor) } catch { anchor = '' }
+  anchor = anchor.replace(/-title$/, '')
+  if (Object.hasOwn(data.anchors, anchor)) return data.anchors[anchor]
+  if (!data.sections) return data.path
+  const params = new URLSearchParams(search)
+  const kind = params.get('kind')
+  const q = (params.get('q') || '').slice(0, 100).normalize('NFKC').trim().toLowerCase()
+  if (q.length >= 2) {
+    const words = q.split(/\s+/)
+    const matches = data.entries.filter(([title, , group]) => {
+      if (kind && kind !== 'all' && group !== kind) return false
+      const key = title.normalize('NFKC').toLowerCase().replace(/\s+/g, '')
+      return words.every(word => key.includes(word))
+    })
+    if (matches.length === 1) return matches[0][1]
+    if (matches.length > 1 && matches.every(item => item[2] === matches[0][2])) {
+      return data.groups[matches[0][2]]
+    }
+  }
+  if (Object.hasOwn(data.groups, kind)) return data.groups[kind]
+  if (Object.hasOwn(data.sections, anchor)) return data.sections[anchor]
+  return q ? data.groups.news : data.path
+}
+    const target = chooseTarget({"path":"04-443b336f2b7b810292c7d7314169d2f1","anchors":{}}, location.hash, location.search)
+    location.replace('https://fair-scabiosa-e76.notion.site/' + target)
+  })()
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081a30;color:#f5f8fb;font:1rem/1.7 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:44rem;margin:auto;padding:clamp(2rem,8vh,6rem) clamp(1.3rem,5vw,3rem)}
+header{display:flex;align-items:center;gap:.8rem;color:#fad67d;font-weight:700}
+h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.35;letter-spacing:-.04em;margin:2rem 0 0}
+p{color:#ccd9e6;margin:.7rem 0 1.4rem}
+a{display:inline-block;color:#cdeaff;text-underline-offset:.23em;padding:.55rem 0}
+a:focus-visible{outline:3px solid white;outline-offset:.25rem}
+.cta a{background:#f5cd72;color:#0c2038;border-radius:.6rem;padding:.8rem 1.1rem;text-decoration:none;font-weight:700}
+nav{margin-top:2rem;border-top:1px solid #3b4c60;padding-top:.6rem;display:flex;flex-wrap:wrap;column-gap:1.3rem}
+h2{font-size:1.15rem;margin:2rem 0 .5rem}
+ol{padding-left:1.5rem;margin:0}
+li:target{background:#1b3954;border-radius:.4rem;outline:2px solid #f5cd72}
+</style>
+</head>
+<body>
+<main>
+<header><img src="/seoulindies/images/study-seal-192.png" width="56" height="56" alt="">서울에이전틱코딩스터디</header>
+<h1>공식 노션으로 이전했습니다</h1>
+<p>자동으로 이동하지 않으면 아래 링크를 눌러 주세요.</p>
+<div class="cta"><a href="https://fair-scabiosa-e76.notion.site/04-443b336f2b7b810292c7d7314169d2f1">세미나와 개발 노트 ↗</a></div>
+
+<nav aria-label="스터디 공식 노션"><a href="https://fair-scabiosa-e76.notion.site/443b336f2b7b809bbb64ed360dc0f959">공식 홈 ↗</a> <a href="https://fair-scabiosa-e76.notion.site/01-443b336f2b7b81eea4ebc572f691e07f">처음 오시는 분께 ↗</a> <a href="https://fair-scabiosa-e76.notion.site/02-443b336f2b7b8158a637fd00d1b1dcd2">만들고 있는 게임들 ↗</a> <a href="https://fair-scabiosa-e76.notion.site/03-443b336f2b7b81bfbb55e90c88060889">뉴스 특집과 실험 목차 ↗</a> <a href="https://fair-scabiosa-e76.notion.site/05-443b336f2b7b81a7a197f67ec7d9b459">지난 모임과 해커톤 ↗</a></nav>
+</main>
+</body></html>

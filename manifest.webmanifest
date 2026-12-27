@@ -1,0 +1,20 @@
+{
+  "name": "서울에이전틱코딩스터디",
+  "short_name": "에이전틱스터디",
+  "lang": "ko",
+  "start_url": "/seoulindies/",
+  "scope": "/seoulindies/",
+  "display": "browser",
+  "icons": [
+    {
+      "src": "/seoulindies/images/study-seal-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/seoulindies/images/study-seal.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
